@@ -12,3 +12,6 @@ Como o projeto demanda a persistência de dados estruturados e relações comple
 
 ## Conexão Externa e Serviços Cloud: Firebase
 o Firebase é integrado ao projeto em frentes complementares à infraestrutura principal, sendo responsável pelo gerenciamento seguro de acesso dos usuários via autenticação, pelo envio de push notifications em tempo real sobre áreas de risco e pelo armazenamento de mídias externas anexadas às ocorrências colaborativas.
+
+## Inteligência de Dados e Modelagem Preditiva: Pandas e Scikit-learn
+Para viabilizar a previsão de riscos em horários futuros com base no histórico de dados coletados, o projeto utiliza bibliotecas especializadas do ecossistema Python, como Pandas e Scikit-learn. Essas ferramentas são aplicadas no processamento estatístico e na implementação de modelos de aprendizado de máquina, permitindo a identificação de padrões temporais e geográficos de criminalidade.
