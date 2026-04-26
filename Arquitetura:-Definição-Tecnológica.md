@@ -1,5 +1,5 @@
 # Definição Tecnológica
-Visto que o projeto trata-se de uma aplicação mobile, o stack tecnológico foi selecionado de acordo com o conhecimento prévio da equipe e com a adequação das tecnologias às demandas do aplicativo.  
+Visto que o projeto trata-se de uma aplicação mobile, o stack tecnológico foi selecionado de acordo com o conhecimento prévio da equipe e com a adequação das tecnologias às demandas, assegurando que o Rua Segura possua uma arquitetura moderna e escalável.
 
 ## Front-end: React Native e Typescript
 Considerando que o sistema deve ser acessível a uma ampla base de usuários, optou-se pelo framework React Native para o desenvolvimento mobile. Esta escolha permite a criação de uma aplicação multiplataforma (Android e iOS) com desempenho próximo ao nativo, utilizando um único código-base. Ademais, utiliza-se o TypeScript, uma extensão do JavaScript que adiciona tipagem estática ao projeto, fundamental para garantir a manutenibilidade do código e reduzir erros em tempo de execução, especialmente em uma aplicação que lida com diversos tipos de dados sensíveis e integrações de API.
@@ -12,6 +12,3 @@ Como o projeto demanda a persistência de dados estruturados e relações comple
 
 ## Conexão Externa e Serviços Cloud: Firebase
 o Firebase é integrado ao projeto em frentes complementares à infraestrutura principal, sendo responsável pelo gerenciamento seguro de acesso dos usuários via autenticação, pelo envio de push notifications em tempo real sobre áreas de risco e pelo armazenamento de mídias externas anexadas às ocorrências colaborativas.
-
-## Conclusão
-A combinação dessas ferramentas assegura que o Rua Segura possua uma arquitetura moderna e escalável, cumprindo seu objetivo de apoiar a tomada de decisões seguras no contexto urbano.
