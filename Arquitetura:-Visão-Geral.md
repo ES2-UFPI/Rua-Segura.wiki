@@ -1,5 +1,7 @@
 # Visão Geral
 
+<img width="1672" height="941" alt="Visão Geral_Arquitetura_Rua_Segura" src="https://github.com/user-attachments/assets/e1eb08b3-3549-49a4-b40e-6348fddc674a" />
+
 A solução proposta para o sistema do Rua Segura utiliza o padrão arquitetural em camadas. Foram adotadas cinco camadas para organizar suas responsabilidades específicas: Apresentação, Aplicação, Lógica, Persistência e Infraestrutura. Essa organização foi escolhida porque o Rua Segura possui funcionalidades com responsabilidades bem distintas entre si. Por exemplo, a interface do usuário não deve ser responsável por calcular o risco urbano, assim como o módulo de cálculo de risco não deve acessar diretamente APIs externas de mapas ou notificações.
 
 Dessa forma, a camada de Apresentação corresponde à interface visual do aplicativo mobile que permitirá a interação do usuários com as funcionalidades do sistema. Essa camada é responsável por apresentar as informações ao usuário e coletar os dados necessários para execução das funcionalidades, funcionando como ponto de entrada das ações do usuário. Por exemplo, se um usuário solicitar uma funcionalidade, como verificar o risco da localização atual, o aplicativo irá capturar os dados necessários, como latitude e longitude, e enviá-los para a Camada de Aplicação por meio de requisições HTTPS no formato JSON.
