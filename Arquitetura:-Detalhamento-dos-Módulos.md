@@ -15,9 +15,59 @@ Essa camada não deve conter regras de negócio. Seu papel é exclusivamente col
 
 ## Camada de Aplicação
 
+A Camada de Aplicação/API corresponde às classes Controller, responsáveis por intermediar a comunicação entre a Camada de Apresentação e a Camada de Lógica. Ela funciona como a porta de entrada do backend, organizando os endpoints da aplicação e garantindo que cada requisição enviada pelo frontend seja encaminhada corretamente para o Service responsável.
 
-## Camada de Lógica
+Seu papel é:
 
+- Organizar as rotas (endpoints) da API;
+- Receber requisições enviadas pelo aplicativo mobile;
+- Validar dados de entrada recebidos do frontend;
+- Verificar autenticação e permissões de acesso quando necessário;
+- Encaminhar a solicitação para o **Service** correspondente;
+- Retornar respostas em formato JSON;
+- Tratar erros de requisição e respostas inválidas.
+
+> Essa camada não deve conter lógica complexa, cálculos ou decisões de negócio, pois essas responsabilidades pertencem à Camada de Lógica.
+
+As classes Classes Controllers são organizadas de acordo com os domínios funcionais do sistema.
+
+### Autenticação e Usuário
+
+Endpoints relacionados ao cadastro, login, gerenciamento de perfil, nota de credibilidade e contatos de emergência.
+
+- AuthController: recebe as requisições de autenticação, valida credenciais e encaminha para o AuthService. 
+- UserController: trata consultas e atualizações de perfil.
+- EmergencyContactController: gerencia o cadastro e recuperação dos contatos de emergência.
+
+### Risco e Rotas
+
+Endpoints relacionados à consulta de risco urbano, geração de rotas seguras, mapa de calor e previsão de risco por horário.
+
+- RiskController: recebe latitude, longitude e horário enviados pelo aplicativo, valida essas informações e chama o RiskService. 
+- RouteController: trata a solicitação de rotas seguras e encaminha para o RouteService.
+
+
+### Avaliações
+
+Endpoints relacionados ao cadastro de avaliações de localização e ao sistema de verificação coletiva.
+
+- ReviewController: valida os dados mínimos da ocorrência — como localização, tipo de risco, descrição e horário — e encaminha para o ReviewService, responsável pelo processamento da avaliação e da validação colaborativa.
+
+### Estabelecimentos Seguros
+
+Endpoints relacionados ao cadastro de estabelecimentos, concessão do selo de local seguro, busca por locais próximos e avaliações de experiência.
+
+- SafePlaceController: recebe as solicitações de busca e cadastro.
+- PlaceReviewController: trata avaliações feitas por clientes
+- OwnerPanelController: organiza as requisições relacionadas ao painel do dono do estabelecimento.
+
+### Alertas e Notificações
+
+Endpoints relacionados ao monitoramento de deslocamento, timer de segurança, compartilhamento de trajeto e disparo de notificações preventivas.
+
+- AlertController: recebe dados de localização em tempo real e encaminha para o AlertService. 
+- TrackingController: trata o monitoramento de deslocamento.
+- NotificationController: organiza o envio de alertas e notificações.
 
 ## Camada de Lógica
 
