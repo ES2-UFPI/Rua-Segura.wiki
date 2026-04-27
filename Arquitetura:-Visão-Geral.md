@@ -1,6 +1,8 @@
 # Visão Geral
 
-<img width="1672" height="941" alt="Visão Geral_Arquitetura_Rua_Segura" src="https://github.com/user-attachments/assets/e1eb08b3-3549-49a4-b40e-6348fddc674a" />
+<img src="https://github.com/user-attachments/assets/e1eb08b3-3549-49a4-b40e-6348fddc674a" alt="Visão Geral da Arquitetura do Rua Segura" width="900"/>
+
+***
 
 A solução proposta para o sistema do Rua Segura utiliza o padrão arquitetural em camadas. Foram adotadas cinco camadas para organizar suas responsabilidades específicas: Apresentação, Aplicação, Lógica, Persistência e Infraestrutura. Essa organização foi escolhida porque o Rua Segura possui funcionalidades com responsabilidades bem distintas entre si. Por exemplo, a interface do usuário não deve ser responsável por calcular o risco urbano, assim como o módulo de cálculo de risco não deve acessar diretamente APIs externas de mapas ou notificações.
 
@@ -15,3 +17,7 @@ A camada de Persistência representa a parte do sistema responsável por interme
 A camada de Infraestrutura representa os recursos técnicos e serviços externos utilizados pelo sistema para executar funcionalidades específicas. Ela concentra dependências externas e recursos que não pertencem diretamente às regras de negócio, mas que são necessários para o funcionamento da aplicação. Para reduzir o acoplamento com serviços externos, será utilizado o padrão Facade, por meio de componentes como NotificationFacade e MapProviderFacade, que encapsulam a comunicação com Firebase e APIs de mapas.
 
 A comunicação entre as camadas seguirá um fluxo organizado, em que cada camada aciona apenas os componentes necessários da próxima etapa do sistema. Por exemplo, quando um usuário realiza uma avaliação de segurança local, o fluxo começa na Camada de Apresentação, onde o aplicativo mobile coleta as informações inseridas, como localização, nível de segurança percebido e comentário opcional. Esses dados são enviados para a Camada de Aplicação por meio de uma requisição HTTPS/JSON, sendo recebidos pelo ReviewController, que valida a entrada e aciona o ReviewService na Camada de Lógica de Negócio. Em seguida, o serviço processa a avaliação e solicita ao ReviewRepository, na Camada de Persistência, que salve os dados. Por fim, a Camada de Infraestrutura, composta pelo PostgreSQL/PostGIS, armazena a avaliação com sua coordenada geográfica, permitindo que ela seja usada posteriormente no cálculo de risco da região.
+
+## Outros
+
+São utilizados o React Native, o TypeScript e a biblioteca `react-native-maps` na camada de Apresentação; o FastAPI e o Pydantic na camada de Aplicação; o SQLAlchemy ou SQLModel na camada de Persistência; além do PostgreSQL com PostGIS, Firebase Cloud Messaging e uma API de mapas na camada de Infraestrutura. Esses recursos serão utilizados, respectivamente, para o desenvolvimento do aplicativo mobile, tipagem do frontend, exibição de mapas, rotas, marcadores e mapas de calor, construção da API, validação de dados, comunicação com o banco, armazenamento geográfico e envio de notificações. A biblioteca `react-native-maps` será responsável por renderizar o mapa no aplicativo, enquanto os dados exibidos nele, como zonas de risco, locais seguros e rotas, serão processados pelo backend e armazenados no banco geográfico.
