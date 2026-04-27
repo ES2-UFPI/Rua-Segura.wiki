@@ -17,6 +17,20 @@ Essa camada não deve conter regras de negócio. Seu papel é exclusivamente col
 
 ## Camada de Lógica
 
+A Camada de Lógica concentra todas as regras de negócio e é subdividida em cinco módulos: Autenticação e Usuário, Risco e Rotas, Avaliações, Estabelecimentos Seguros e Alertas e Notificações. Cada um deles é responsável pela lógica relacionada às principais classes de dados do sistema.
+
+Módulo de Autenticação e Usuário: Gerencia o ciclo de vida do usuário, incluindo cadastro, perfil e contatos de emergência. É responsável pelo cálculo da Nota de Credibilidade com base na veracidade dos reportes anteriores, garantindo a confiabilidade da base colaborativa.
+
+Módulo de Risco e Rotas: Responsável pelo cálculo do nível de perigo de uma região e pela geração de rotas seguras. Este módulo utiliza o padrão Strategy para alternar entre uma estratégia baseada no histórico estatístico de ocorrências e outra que prioriza eventos recentes ou previsão por horário.
+
+Módulo de Avaliações: Gerencia o registro de ocorrências, a validação de dados e o sistema de verificação coletiva, onde outros usuários podem confirmar ou contestar a veracidade de um reporte feito por terceiros.
+
+Módulo de Estabelecimentos Seguros: Cuida do processo de cadastro e concessão do Selo de Local Seguro, além da busca por raio geográfico para clientes e entregadores. Gerencia também a lógica de interação entre clientes e donos de estabelecimentos.
+
+Módulo de Alertas e Notificações: Monitora o deslocamento do usuário em tempo real e gerencia o timer de segurança. Este módulo aciona alertas preventivos por meio da NotificationFacade, que isola o domínio dos detalhes técnicos do Firebase Cloud Messaging, aplicando o padrão Facade.
+
+Os módulos não se comunicam entre si diretamente. Quando uma interação entre módulos é necessária, como o envio de uma localização para o cálculo de risco, ela se dá pelo intermédio da Camada de Aplicação/API, que coordena as chamadas entre os serviços envolvidos para garantir que as regras de negócio sejam aplicadas corretamente.
+
 ## Camada de Persistência
 
 ## Camada de Infraestrutura
