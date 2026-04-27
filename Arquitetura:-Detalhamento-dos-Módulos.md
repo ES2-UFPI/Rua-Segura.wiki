@@ -15,6 +15,7 @@ Essa camada não deve conter regras de negócio. Seu papel é exclusivamente col
 
 ## Camada de Aplicação
 
+
 ## Camada de Lógica
 
 A Camada de Lógica concentra todas as regras de negócio e é subdividida em cinco módulos: Autenticação e Usuário, Risco e Rotas, Avaliações, Estabelecimentos Seguros e Alertas e Notificações. Cada um deles é responsável pela lógica relacionada às principais classes de dados do sistema.
