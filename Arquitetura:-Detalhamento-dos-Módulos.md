@@ -5,9 +5,9 @@ A Camada de Apresentação corresponde ao aplicativo mobile desenvolvido em Reac
 
 O módulo de Autenticação concentra as telas de cadastro e login, além da tela de cadastro de contatos de emergência, que são salvos uma única vez e recuperados automaticamente em situações críticas.
 
-O módulo de Mapa e Risco é o núcleo visual do aplicativo, exibindo a localização atual do usuário, o nível de risco da região, rotas seguras e o mapa de calor por horário.
+O módulo de Mapa e Risco é o núcleo visual do aplicativo. Além de exibir a localização em tempo real, rotas seguras e o mapa de calor, este módulo contém a Interface de Cadastro de Avaliação de Localização. Por meio dela, o usuário reporta riscos da região (criminalidade ou infraestrutura) e anexa fotos, alimentando diretamente a base de dados colaborativa do mapa.
 
-O módulo de Estabelecimentos agrupa as telas de busca de locais seguros próximos, visualização de detalhes e formulário de cadastro de um novo estabelecimento, além do painel do dono com comentários e avaliações recebidas.
+O módulo de Estabelecimentos agrupa as funcionalidades voltadas a locais seguros. Inclui a busca por estabelecimentos próximos, o formulário de cadastro para novos parceiros e a Interface de Avaliação de Experiência, onde clientes atribuem notas e comentários. Este módulo também provê o Painel do Dono, permitindo que proprietários visualizem os comentários e avaliações recebidas do local.
 
 O módulo de Perfil e Alertas reúne a tela de perfil do usuário com sua nota de credibilidade, as configurações de permissão de localização e as telas relacionadas ao monitoramento de deslocamento e compartilhamento de trajeto.
 
