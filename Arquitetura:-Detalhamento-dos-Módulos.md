@@ -46,7 +46,7 @@ As classes Classes Controllers são organizadas de acordo com os domínios funci
 
 ### Autenticação e Usuário
 
-Endpoints relacionados ao cadastro, login, gerenciamento de perfil, nota de credibilidade e contatos de emergência.
+Endpoints relacionados ao cadastro, login, gerenciamento de perfil e contatos de emergência.
 
 - AuthController: recebe as requisições de autenticação, valida credenciais e encaminha para o AuthService. 
 - UserController: trata consultas e atualizações de perfil.
@@ -90,7 +90,7 @@ Endpoints relacionados ao monitoramento de deslocamento, timer de segurança, co
 A Camada de Lógica concentra todas as regras de negócio e é subdividida em cinco módulos: Autenticação e Usuário, Risco e Rotas, Avaliações, Estabelecimentos Seguros e Alertas e Notificações. Cada um deles é responsável pela lógica relacionada às principais classes de dados do sistema.
 
 ### Autenticação e Usuário 
-Gerencia o ciclo de vida do usuário, incluindo cadastro, perfil e contatos de emergência. É responsável pelo cálculo da Nota de Credibilidade com base na veracidade dos reportes anteriores, garantindo a confiabilidade da base colaborativa.
+Gerencia o ciclo de vida do usuário, incluindo cadastro, perfil e contatos de emergência. 
 
 ### Risco e Rotas 
 É responsável pelo cálculo do nível de perigo de uma região e pela geração de rotas seguras. Este módulo utiliza o padrão Strategy para alternar entre uma estratégia baseada no histórico estatístico de ocorrências e outra que prioriza eventos recentes ou previsão por horário.
