@@ -1,4 +1,7 @@
 # Detalhamento dos Módulos
+## Diagrama de Classes
+
+<img alt="Diagrama de Classe" src="https://github.com/user-attachments/assets/e5bdf820-584a-4ebe-ab5c-530c0c2cce6e" />
 
 ## Camada de Apresentação
 A Camada de Apresentação corresponde ao aplicativo mobile desenvolvido em React Native, responsável pela interação direta com o usuário, e é subdividida em cinco módulos: Acesso e Cadastro, Mapa e Risco, Estabelecimentos, Perfil e Configurações e Segurança e Alertas.
