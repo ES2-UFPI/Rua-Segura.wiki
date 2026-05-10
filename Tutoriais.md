@@ -64,7 +64,7 @@ Para verificar se a ativação foi feita corretamente:
 SELECT postgis_full_version();
 ```
 
-##3. Comandos úteis
+## 3. Comandos úteis
 
 Verificar o banco de atual: `SELECT current_database();`
 Alterar o nome do banco de dados: `ALTER DATABASE rua_segura RENAME TO rua_segura_dev;` 
@@ -268,5 +268,5 @@ ORDER BY distancia_metros;
 ```
 <img width="572" height="169" alt="image" src="https://github.com/user-attachments/assets/c474cf48-a00f-4f4b-9a67-b2b5cb0dcf8f" />
 
-##5. Referências
+## 5. Referências
 [Como Instalar e configurar o PostgreSQL no Windows e criar seu primeiro BANCO DE DADOS 2025 ](https://www.youtube.com/watch?v=vTfrw10hcrI);
