@@ -1,5 +1,3 @@
-# Tutoriais
-
 # PostgreSQL
 ## 1. Instalação do PostgreSQL
 Primeiramente, acesse a página oficial de download do PostgreSQL e selecione o instalador correspondente ao seu sistema operacional. O PostgreSQL disponibiliza pacotes e instaladores prontos para diferentes plataformas. Para esse tutorial, será mostrado a instalação no Windows 11.
@@ -66,7 +64,7 @@ Para verificar se a ativação foi feita corretamente:
 SELECT postgis_full_version();
 ```
 
-#### Comandos úteis
+##3. Comandos úteis
 
 Verificar o banco de atual: `SELECT current_database();`
 Alterar o nome do banco de dados: `ALTER DATABASE rua_segura RENAME TO rua_segura_dev;` 
@@ -136,7 +134,7 @@ DELETE FROM ocorrencias
 WHERE id = 3;
 ```
 
-## Exemplos
+## 4. Exemplos
 ### Persistência Local
 Com os dados que inserimos anteriormente, mesmo se fecharmos o pgAdmin 4, eles continuam armazenados no PostgreSQL mesmo após o encerramento da ferramenta usada para acessar o banco. Os dados não ficam salvos apenas temporariamente na tela ou na memória da aplicação. Eles são gravados no banco de dados.
 ### Persistência e Comunicação com Servidor 
@@ -270,5 +268,5 @@ ORDER BY distancia_metros;
 ```
 <img width="572" height="169" alt="image" src="https://github.com/user-attachments/assets/c474cf48-a00f-4f4b-9a67-b2b5cb0dcf8f" />
 
-## Referências
+##5. Referências
 [Como Instalar e configurar o PostgreSQL no Windows e criar seu primeiro BANCO DE DADOS 2025 ](https://www.youtube.com/watch?v=vTfrw10hcrI);
