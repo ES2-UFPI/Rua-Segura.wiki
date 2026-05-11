@@ -4,7 +4,7 @@ Primeiramente, é preciso acessar e configurar o Firebase. Como ele é um servi�
 ### Configurando o Ambiente Cloud do Firebase
 A princípio, acesse o [Console do Firebase](https://console.firebase.google.com/) com a sua conta Google e clique em "Adicionar projeto".
 
-<img width="1803" height="600" alt="Captura de tela 2026-05-11 173613" src="https://github.com/user-attachments/assets/65daef89-d63c-4bb5-9cc5-f7d220c43e40" />
+<img width="1803" height="500" alt="Captura de tela 2026-05-11 173613" src="https://github.com/user-attachments/assets/65daef89-d63c-4bb5-9cc5-f7d220c43e40" />
 
 Em seguida, nomeie o projeto como  "rua-segura-dev". Tenha em mente que nesse tutorial usaremos exemplos inseridos dentro do contexto funcional do nosso projeto.
 
@@ -18,13 +18,13 @@ Por outro lado, o módulo Cloud Messaging já vem ativo por padrão quando você
 
 Para realizar essa integração, é preciso registrar o app no firebase. Para tal, na página inicial do seu projeto, clique em "Adicionar App", no ícone do Android (depois  repita todo o processo que virá a seguir para iOS) e insira o nome do pacote do aplicativo, nesse caso: com.ruasegura.app.
 
-<img width="1880" height="600" alt="Captura de tela 2026-05-11 191330" src="https://github.com/user-attachments/assets/28ceec13-cf1e-4c68-a9d5-7e82c99fb213" />
+<img width="1880" height="500" alt="Captura de tela 2026-05-11 191330" src="https://github.com/user-attachments/assets/28ceec13-cf1e-4c68-a9d5-7e82c99fb213" />
 
 Em seguida, o Firebase gerará um arquivo chamado google-services.json (para Android) ou GoogleService-Info.plist (para iOS).
 
 Baixe esse arquivo e coloque-o dentro da pasta nativa correspondente no seu projeto React Native (android/app/ ou no Xcode), pois esse é o arquivo que diz ao aplicativo para qual nuvem enviar os dados.
 
-<img width="1875" height="600" alt="Captura de tela 2026-05-11 191522" src="https://github.com/user-attachments/assets/5832175f-6045-4724-a1a9-c5c8a2849d22" />
+<img width="1875" height="500" alt="Captura de tela 2026-05-11 191522" src="https://github.com/user-attachments/assets/5832175f-6045-4724-a1a9-c5c8a2849d22" />
 
 Próximo passo é preparar o Gradle para reconhecer os serviços do Google. Esse processo exige a edição de dois arquivos chamados build.gradle, que possuem funções distintas e ficam em locais diferentes do projeto.
 
@@ -77,7 +77,7 @@ Será utilizado o Admin SDK para dar privilégios totais ao nosso servidor.
 
 Volte ao Console do Firebase, clique em "Configurações" no canto superior esquerdo e vá em "Contas de serviço". Então aperte no botão azul "Gerar nova chave privada" e o navegador fará o download de um arquivo JSON.
 
-<img width="1197" height="700" alt="Captura de tela 2026-05-11 195019" src="https://github.com/user-attachments/assets/75ec9591-c4b5-4d7f-8ac6-0e7c70bfc6ea" />
+<img width="1197" height="600" alt="Captura de tela 2026-05-11 195019" src="https://github.com/user-attachments/assets/75ec9591-c4b5-4d7f-8ac6-0e7c70bfc6ea" />
 
 Salve o arquivo JSON na raiz do seu projeto FastAPI.
 
