@@ -217,3 +217,6 @@ def disparar_alerta_preventivo(token_do_usuario, tipo_ocorrencia, rua_em_perigo)
     except Exception as e:
         print("Falha ao entregar notificação. O celular pode estar sem internet:", e)
 ```
+
+## 3. Referências
+- [Documentação Oficial Firebase](https://firebase.google.com/docs?hl=pt-br)
