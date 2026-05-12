@@ -3,7 +3,7 @@
 Bem-vindo à seção de tutoriais do projeto **Rua-Segura**. Aqui você encontra guias passo a passo para diferentes partes do sistema.
 
 ## Índice de Tutoriais
-- 
+- Tutorial PostgreSQL: https://drive.google.com/drive/folders/1kZKQK3tP5EFEqfbtiurju0ssvNmaKnpf?usp=drive_link
 - 
 - 
 - 
