@@ -1,4 +1,6 @@
 # PostgreSQL
+link do vídeo tutorial: https://drive.google.com/drive/folders/1kZKQK3tP5EFEqfbtiurju0ssvNmaKnpf?usp=drive_link
+
 ## 1. Instalação do PostgreSQL
 Primeiramente, acesse a página oficial de download do PostgreSQL e selecione o instalador correspondente ao seu sistema operacional. O PostgreSQL disponibiliza pacotes e instaladores prontos para diferentes plataformas. Para esse tutorial, será mostrado a instalação no Windows 11.
 
