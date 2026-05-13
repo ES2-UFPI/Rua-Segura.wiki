@@ -105,20 +105,21 @@ curl --version
 Link para download do instalador:
 **https://nodejs.org/pt-br/download**
 
-> O Docker possui instruções específicas de instalação para cada sistema operacional. Consulte a documentação oficial em https://docker.com/get-started/
-
 ```bash
-# Baixar a imagem Docker do Node.js:
-docker pull node:24-alpine
+# Baixar e instalar o nvm:
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
 
-# Criar um contêiner do Node.js e iniciar uma sessão Shell:
-docker run -it --rm --entrypoint sh node:24-alpine
+# Carregar o nvm sem precisar reiniciar o shell
+\. "$HOME/.nvm/nvm.sh"
 
-# Verificar a versão do Node.js:
-node -v   # Deve exibir "v24.15.0"
+# Baixar e instalar o Node.js:
+nvm install 24
+
+# Verifique a versão do Node.js:
+node -v # Deve exibir "v24.15.0".
 
 # Verificar a versão do npm:
-npm -v    # Deve imprimir "11.12.1"
+npm -v # Deve imprimir "11.12.1".
 ```
 
 #### Instalação do Expo CLI
