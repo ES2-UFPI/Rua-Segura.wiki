@@ -13,7 +13,6 @@ git --version       # Git
 javac -version      # OpenJDK
 make --version      # Build Essential
 curl --version      # Curl
-docker --version    # Docker
 ```
 Caso alguma ferramenta não esteja instalada, siga as instruções abaixo:
 
@@ -92,12 +91,6 @@ sudo apt install curl -y
 curl --version
 ```
 
-</details>
-
-<details>
-<summary><strong>🔧 Docker — não instalado?</strong></summary>
-
-> A instalação do Docker varia por sistema operacional. Consulte sempre a documentação oficial em https://docs.docker.com/engine/install/ubuntu/
 </details>
 
 ### Instalação do Node.js
