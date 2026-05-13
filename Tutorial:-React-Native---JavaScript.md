@@ -1,0 +1,244 @@
+# React Native + JavaScript
+---
+Este tutorial mostrará o passo a passo de instalação, configuração e primeiros comandos para usar o React Native no Linux Ubuntu 24.04.4 LTS.
+
+## 1. Preparação do ambiente
+
+### Pré-requisitos
+
+Primeiramente, use os seguintes comandos no terminal para conferir se as ferramentas estão instaladas no computador:
+
+```bash
+git --version       # Git
+javac -version      # OpenJDK
+make --version      # Build Essential
+curl --version      # Curl
+docker --version    # Docker
+```
+
+### Instalação do Node.js
+
+Link para download do instalador:
+**https://nodejs.org/pt-br/download**
+
+> O Docker possui instruções específicas de instalação para cada sistema operacional. Consulte a documentação oficial em https://docker.com/get-started/
+
+```bash
+# Baixar a imagem Docker do Node.js:
+docker pull node:24-alpine
+
+# Criar um contêiner do Node.js e iniciar uma sessão Shell:
+docker run -it --rm --entrypoint sh node:24-alpine
+
+# Verificar a versão do Node.js:
+node -v   # Deve exibir "v24.15.0"
+
+# Verificar a versão do npm:
+npm -v    # Deve imprimir "11.12.1"
+```
+
+#### Instalação do Expo CLI
+
+É possível baixar o Expo CLI globalmente:
+
+```bash
+npm install -g expo-cli
+```
+
+> A instalação global não é necessária. Um projeto pode ser criado localmente como será descrito a seguir.
+
+### Instalação do Android Studio
+
+**https://developer.android.com/studio?hl=pt-br**
+
+Após instalar o Android Studio, configure as variáveis de ambiente. Adicione ao final do arquivo `~/.bashrc` ou `~/.zshrc`:
+
+```bash
+export ANDROID_HOME=$HOME/Android/Sdk
+export PATH=$PATH:$ANDROID_HOME/emulator
+export PATH=$PATH:$ANDROID_HOME/platform-tools
+```
+
+Recarregue o terminal:
+
+```bash
+source ~/.bashrc
+```
+
+Dentro do Android Studio, acesse o **SDK Manager** e instale:
+
+- Android SDK Platform 35
+- Android SDK Build-Tools
+- Android Emulator
+
+Crie também um dispositivo virtual (AVD) pelo **AVD Manager** para rodar o emulador.
+
+---
+
+## 2. Como utilizar o React Native + JavaScript
+
+Nesse tutorial, usaremos exemplos inseridos dentro do contexto funcional do nosso projeto **"Rua Segura"**. O objetivo é simular a funcionalidade de **"registro de ocorrência"**, em que o usuário registra uma ocorrência informando o tipo, a descrição, a latitude, a longitude e o período do dia.
+
+### Criando o Projeto
+
+No terminal, execute o comando abaixo para criar o projeto com o template padrão do Expo:
+
+```bash
+npx create-expo-app rua-segura --template blank
+```
+
+Acesse a pasta do projeto:
+
+```bash
+cd rua-segura
+```
+
+Inicie o servidor de desenvolvimento:
+
+```bash
+npx expo start
+```
+
+Será exibido um QR Code no terminal. Você pode:
+
+- Escanear com o app **Expo Go** (disponível no Android/iOS) para rodar no dispositivo físico;
+- Pressionar `a` para abrir no emulador Android;
+- Pressionar `i` para abrir no simulador iOS (apenas macOS).
+
+### Estrutura básica do Projeto
+
+Após a criação, a estrutura de pastas será semelhante a:
+
+```
+rua-segura/
+├── assets/          # Imagens, ícones e fontes
+├── node_modules/    # Dependências instaladas
+├── App.js           # Ponto de entrada da aplicação
+├── app.json         # Configurações do app (nome, ícone, splash)
+├── package.json     # Dependências e scripts do projeto
+└── .gitignore
+```
+
+O arquivo principal é o `App.js`. Toda a interface começa a partir dele.
+
+
+---
+
+## 3. Comandos úteis
+
+| Comando | Descrição |
+|---|---|
+| `npx expo start` | Inicia o servidor de desenvolvimento |
+| `npx expo start --clear` | Inicia limpando o cache |
+| `npx expo start --android` | Abre direto no emulador Android |
+| `npx expo build:android` | Gera APK para distribuição (requer conta Expo) |
+| `npm install <pacote>` | Instala uma dependência no projeto |
+| `npx expo install <pacote>` | Instala dependências compatíveis com a versão do Expo |
+
+### Instalar dependências comuns para o projeto
+
+```bash
+# Navegação entre telas
+npx expo install @react-navigation/native
+npx expo install react-native-screens react-native-safe-area-context
+
+# Acesso à localização do dispositivo (GPS)
+npx expo install expo-location
+
+# Requisições HTTP para a API
+npm install axios
+```
+---
+
+## 4. Exemplos
+
+### Enviando a Ocorrência para a API (Back-end)
+
+Seguindo o mesmo fluxo demonstrado no tutorial de PostgreSQL — **Cliente → API / Back-end → PostgreSQL** —, veja como fazer a requisição HTTP a partir do app:
+
+```javascript
+import axios from 'axios';
+
+const enviarParaAPI = async (ocorrencia) => {
+  try {
+    const resposta = await axios.post('http://192.168.1.100:3000/ocorrencias', {
+      tipo: ocorrencia.tipo,
+      descricao: ocorrencia.descricao,
+      bairro: ocorrencia.bairro,
+      latitude: ocorrencia.latitude,
+      longitude: ocorrencia.longitude,
+    });
+
+    Alert.alert('Sucesso', 'Ocorrência enviada ao servidor!');
+    console.log('Resposta da API:', resposta.data);
+  } catch (erro) {
+    Alert.alert('Erro', 'Não foi possível enviar a ocorrência.');
+    console.error(erro);
+  }
+};
+```
+
+O JSON enviado ao servidor segue o mesmo formato descrito no tutorial de PostgreSQL:
+
+```json
+{
+  "tipo": "furto",
+  "descricao": "Furto de celular relatado em via pública.",
+  "bairro": "Ininga",
+  "latitude": -5.0910,
+  "longitude": -42.8030
+}
+```
+
+### Listando Ocorrências Recebidas da API
+
+Para buscar e exibir ocorrências salvas no banco de dados:
+
+```javascript
+import { useEffect } from 'react';
+import axios from 'axios';
+
+useEffect(() => {
+  const buscarOcorrencias = async () => {
+    try {
+      const resposta = await axios.get('http://192.168.1.100:3000/ocorrencias');
+      setOcorrencias(resposta.data);
+    } catch (erro) {
+      console.error('Erro ao buscar ocorrências:', erro);
+    }
+  };
+
+  buscarOcorrencias();
+}, []);
+```
+
+> O `useEffect` com array de dependências vazio (`[]`) faz com que a busca ocorra automaticamente quando a tela é carregada.
+
+### Persistência e Comunicação com Servidor
+
+Mesmo que o app seja encerrado e reaberto, os dados registrados permanecem salvos no PostgreSQL. O fluxo completo de comunicação é:
+
+```
+📱 App React Native
+       │
+       │  HTTP POST /ocorrencias (JSON)
+       ▼
+🖥️  API / Back-end
+       │
+       │  INSERT INTO ocorrencias (...)
+       ▼
+🗄️  PostgreSQL
+```
+
+---
+
+## 5. Referências
+
+- [Documentação oficial do React Native](https://reactnative.dev/docs/getting-started)
+- [Documentação oficial do Expo](https://docs.expo.dev/)
+- [React Navigation — Navegação entre telas](https://reactnavigation.org/docs/getting-started)
+- [expo-location — Acesso ao GPS](https://docs.expo.dev/versions/latest/sdk/location/)
+- [Axios — Requisições HTTP](https://axios-http.com/ptbr/docs/intro)
+- [Android Studio — Configuração do Emulador](https://developer.android.com/studio?hl=pt-br)
+- [Node.js — Download](https://nodejs.org/pt-br/download)
+- [Docker — Get Started](https://docker.com/get-started/)
