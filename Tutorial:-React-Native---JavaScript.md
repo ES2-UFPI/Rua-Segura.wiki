@@ -1,7 +1,7 @@
 # React Native + JavaScript
----
 Este tutorial mostrará o passo a passo de instalação, configuração e primeiros comandos para usar o React Native no Linux Ubuntu 24.04.4 LTS.
 
+---
 ## 1. Preparação do ambiente
 
 ### Pré-requisitos
