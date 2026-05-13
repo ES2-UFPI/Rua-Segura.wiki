@@ -15,6 +15,90 @@ make --version      # Build Essential
 curl --version      # Curl
 docker --version    # Docker
 ```
+Caso alguma ferramenta não esteja instalada, siga as instruções abaixo:
+
+<details>
+<summary><strong>🔧 Git — não instalado?</strong></summary>
+
+```bash
+sudo apt update
+sudo apt install git -y
+
+# Verifique a instalação:
+git --version
+```
+
+Após instalar, configure seu nome e e-mail:
+
+```bash
+git config --global user.name "Seu Nome"
+git config --global user.email "seu@email.com"
+```
+
+</details>
+
+<details>
+<summary><strong>🔧 OpenJDK — não instalado?</strong></summary>
+
+O React Native requer o Java Development Kit (JDK). Instale a versão 17 (LTS recomendada):
+
+```bash
+sudo apt update
+sudo apt install openjdk-17-jdk -y
+
+# Verifique a instalação:
+javac -version   # Deve exibir "javac 17.x.x"
+java -version
+```
+
+Configure a variável de ambiente `JAVA_HOME`. Adicione ao final do `~/.bashrc` ou `~/.zshrc`:
+
+```bash
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+export PATH=$PATH:$JAVA_HOME/bin
+```
+
+Recarregue o terminal:
+
+```bash
+source ~/.bashrc
+```
+
+</details>
+
+<details>
+<summary><strong>🔧 Build Essential — não instalado?</strong></summary>
+
+O pacote `build-essential` inclui o `make` e outras ferramentas de compilação necessárias:
+
+```bash
+sudo apt update
+sudo apt install build-essential -y
+
+# Verifique a instalação:
+make --version
+```
+
+</details>
+
+<details>
+<summary><strong>🔧 Curl — não instalado?</strong></summary>
+
+```bash
+sudo apt update
+sudo apt install curl -y
+
+# Verifique a instalação:
+curl --version
+```
+
+</details>
+
+<details>
+<summary><strong>🔧 Docker — não instalado?</strong></summary>
+
+> A instalação do Docker varia por sistema operacional. Consulte sempre a documentação oficial em https://docs.docker.com/engine/install/ubuntu/
+</details>
 
 ### Instalação do Node.js
 
