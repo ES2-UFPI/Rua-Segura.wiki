@@ -292,21 +292,154 @@ useEffect(() => {
 
 > O `useEffect` com array de dependências vazio (`[]`) faz com que a busca ocorra automaticamente quando a tela é carregada.
 
-### Persistência e Comunicação com Servidor
+### Persistência Local com AsyncStorage
 
-Mesmo que o app seja encerrado e reaberto, os dados registrados permanecem salvos no PostgreSQL. O fluxo completo de comunicação é:
+Além da persistência no servidor utilizando PostgreSQL, também é possível armazenar dados localmente no dispositivo do usuário. Isso é útil para:
 
+- salvar informações temporariamente;
+- manter dados disponíveis mesmo sem internet;
+- armazenar preferências do usuário;
+- implementar cache de informações.
+
+```text
+📱 Aplicativo React Native
+│
+│ AsyncStorage.setItem()
+▼
+💾 Armazenamento Local do Dispositivo
 ```
-📱 App React Native
-       │
-       │  HTTP POST /ocorrencias (JSON)
-       ▼
-🖥️  API / Back-end
-       │
-       │  INSERT INTO ocorrencias (...)
-       ▼
-🗄️  PostgreSQL
+
+> Diferente do PostgreSQL, os dados armazenados com `AsyncStorage` ficam salvos apenas no dispositivo do usuário.
+
+#### Instalando o AsyncStorage
+
+```bash
+npx expo install @react-native-async-storage/async-storage
 ```
+
+#### Salvando dados localmente
+
+O exemplo abaixo salva a última ocorrência registrada no armazenamento interno do dispositivo:
+
+```javascript
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+const salvarOcorrenciaLocalmente = async (ocorrencia) => {
+try {
+await AsyncStorage.setItem(
+'ultima_ocorrencia',
+JSON.stringify(ocorrencia)
+);
+
+console.log('Ocorrência salva localmente!');
+} catch (erro) {
+console.error('Erro ao salvar ocorrência localmente:', erro);
+}
+};
+```
+
+Exemplo de objeto salvo:
+
+```json
+{
+"tipo": "furto",
+"descricao": "Furto de bicicleta em via pública.",
+"bairro": "Centro",
+"latitude": -5.0910,
+"longitude": -42.8030
+}
+```
+
+#### Recuperando dados salvos localmente
+
+```javascript
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+const carregarOcorrenciaLocal = async () => {
+try {
+const dados = await AsyncStorage.getItem('ultima_ocorrencia');
+
+if (dados !== null) {
+const ocorrencia = JSON.parse(dados);
+
+console.log('Ocorrência recuperada:', ocorrencia);
+}
+} catch (erro) {
+console.error('Erro ao carregar ocorrência:', erro);
+}
+};
+```
+
+### Exemplo de Uso do GPS com expo-location
+
+O React Native com Expo permite acessar a localização do dispositivo utilizando a biblioteca `expo-location`.
+
+Essa funcionalidade pode ser usada para:
+
+- capturar latitude e longitude;
+- exibir a localização atual do usuário;
+- registrar ocorrências automaticamente com coordenadas;
+- integrar mapas e rotas.
+
+#### Instalando a biblioteca
+
+```bash
+npx expo install expo-location
+```
+
+#### Obtendo a localização atual do dispositivo
+
+```javascript
+import * as Location from 'expo-location';
+
+const obterLocalizacaoAtual = async () => {
+// Solicita permissão de acesso à localização
+const { status } = await Location.requestForegroundPermissionsAsync();
+
+if (status !== 'granted') {
+console.log('Permissão de localização negada.');
+return;
+}
+
+// Obtém a localização atual
+const localizacao = await Location.getCurrentPositionAsync({});
+
+console.log('Latitude:', localizacao.coords.latitude);
+console.log('Longitude:', localizacao.coords.longitude);
+};
+```
+
+#### Exemplo de saída
+
+```text
+Latitude: -5.0910
+Longitude: -42.8030
+```
+
+#### Fluxo de funcionamento
+
+```text
+📱 Aplicativo React Native
+│
+│ Solicita permissão de GPS
+▼
+📍 API expo-location
+│
+│ Retorna coordenadas do dispositivo
+▼
+🌎 Latitude e Longitude
+```
+
+> Em dispositivos físicos, o usuário deverá conceder permissão de acesso à localização para que a funcionalidade funcione corretamente.
+
+#### Utilização no Projeto Rua Segura
+
+No contexto do projeto **Rua Segura**, a localização pode ser utilizada para:
+
+- registrar automaticamente o local da ocorrência;
+- exibir ocorrências próximas ao usuário;
+- alimentar mapas de áreas de risco;
+- facilitar o monitoramento urbano em tempo real.
 
 ---
 
@@ -320,3 +453,4 @@ Mesmo que o app seja encerrado e reaberto, os dados registrados permanecem salvo
 - [Android Studio — Configuração do Emulador](https://developer.android.com/studio?hl=pt-br)
 - [Node.js — Download](https://nodejs.org/pt-br/download)
 - [Docker — Get Started](https://docker.com/get-started/)
+
