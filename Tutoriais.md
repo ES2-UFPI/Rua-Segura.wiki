@@ -6,7 +6,7 @@ Bem-vindo à seção de tutoriais do projeto **Rua-Segura**. Aqui você encontra
 - Tutorial PostgreSQL: https://drive.google.com/drive/folders/1kZKQK3tP5EFEqfbtiurju0ssvNmaKnpf?usp=drive_link
 - Tutorial Firebase:
 https://drive.google.com/drive/folders/1PJQU02mzw1r79uhzxCzzQ2-34tyCq7lh
-- 
+- Tutorial React Native + JavaScript: https://drive.google.com/file/d/1yKnmBNNKM_grUhzZ4saGwRTv3I2L1R2L/view?usp=sharing
 - 
 
 ---
