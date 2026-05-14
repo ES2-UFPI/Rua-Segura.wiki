@@ -17,7 +17,6 @@ Bem-vindo à seção de tutoriais do projeto **Rua-Segura**. Aqui você encontra
 - [Tutorial: React Native](https://github.com/ES2-UFPI/Rua-Segura/wiki/Tutorial:-React-Native-&-JavaScript)
 - [Tutorial: scikit-learn](https://github.com/ES2-UFPI/Rua-Segura/wiki/Tutorial:-scikit%E2%80%90learn)
 
-<url>oi </url>
 ---
 
 Cada link acima leva para uma página separada, onde o conteúdo é detalhado.
