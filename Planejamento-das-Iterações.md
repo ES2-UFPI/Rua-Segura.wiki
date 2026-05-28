@@ -1,6 +1,5 @@
 ## Atalhos
 
-* Sprint Planning I
 * [Sprint I](https://github.com/ES2-UFPI/Rua-Segura/wiki/Planejamento-das-Itera%C3%A7%C3%B5es#sprint---1a-itera%C3%A7%C3%A3o)
 * Sprint II
 
