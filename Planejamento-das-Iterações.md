@@ -18,7 +18,7 @@
 | Data de término |  |
 | Duração (prevista) | 14 dias |
 | Líder da Sprint | Nicole |
-| Total de pontos planejados |  |
+| Total de pontos planejados | 63 |
 
 ## Papéis 
 | Papel | Nome |
@@ -31,26 +31,17 @@
 
 ## Sprint Backlog
 
-| Issue | Atividade | Feature relacionada | Responsável | Esforço | Prioridade |
+| Feature relacionada | Atividade | Issue | Responsável | Esforço | Prioridade |
 |---|---|---|---|---:|---|
-| #1 | Definir categorias de ocorrência | Cadastro de Avaliação | [Nome] | 2 pts | Alta |
-| #2 | Validar dados da ocorrência | Cadastro de Avaliação | [Nome] | 2 pts | Alta |
-| #3 | Criar migration/tabela de ocorrências | Cadastro de Avaliação | [Nome] | 4 pts | Alta |
-| #4 | Modelar entidade de ocorrência/avaliação | Cadastro de Avaliação | [Nome] | 5 pts | Alta |
-| #5 | Permitir seleção automática da localização atual | Cadastro de Avaliação | [Nome] | 4 pts | Alta |
-| #6 | Criar regra simples de cálculo de risco | Verificação de Localização Atual e Risco | [Nome] | 4 pts | Alta |
-| #7 | Definir raio inicial de análise | Verificação de Localização Atual e Risco | [Nome] | 1 pts | Média |
-| #8 | Criar regra simples de proximidade | Notificação de Aproximação de Área Insegura | [Nome] | 4 pts | Média |
-| #9 | Modelar entidade de usuário | Login e Contato de Emergência | [Nome] | 2 pts | Alta |
-| #10 | Implementar login/autenticação | Login e Contato de Emergência | [Nome] | 3 pts | Alta |
-| #11 | Implementar persistência da sessão no app | Login e Contato de Emergência | [Nome] | 6 pts | Alta |
-| #12 | Validar fluxo completo de login e contato | Login e Contato de Emergência | [Nome] | 2 pts | Alta |
-| #13 | Criar tabela/modelo de contato de emergência | Login e Contato de Emergência | [Nome] | 2 pts | Média |
-
-
-
-
-
-
-
-
+| #22 [Cadastro de Ocorrência de Localização](https://github.com/ES2-UFPI/Rua-Segura/issues/22) | [Definir categorias de ocorrência](https://github.com/orgs/ES2-UFPI/projects/108/views/6?pane=issue&itemId=194302714&issue=ES2-UFPI%7CRua-Segura%7C56) | #56 | Nicole Ellen | 1 |  |
+| #22 [Cadastro de Ocorrência de Localização](https://github.com/ES2-UFPI/Rua-Segura/issues/22) | [Validar dados da ocorrência](https://github.com/orgs/ES2-UFPI/projects/108/views/6?pane=issue&itemId=192919081&issue=ES2-UFPI%7CRua-Segura%7C26) | #26 | Giovanna | 2 |  |
+| #22 [Cadastro de Ocorrência de Localização](https://github.com/ES2-UFPI/Rua-Segura/issues/22) | [Integrar tela com API](https://github.com/orgs/ES2-UFPI/projects/108/views/6?pane=issue&itemId=192919528&issue=ES2-UFPI%7CRua-Segura%7C30) | #30 | Giovanna | 3 |  |
+| #22 [Cadastro de Ocorrência de Localização](https://github.com/ES2-UFPI/Rua-Segura/issues/22) | [Seleção automática da localização](https://github.com/orgs/ES2-UFPI/projects/108/views/6?pane=issue&itemId=192919263&issue=ES2-UFPI%7CRua-Segura%7C28) | #28 | Camilly Larissa | 5 |  |
+| #22 [Cadastro de Ocorrência de Localização](https://github.com/ES2-UFPI/Rua-Segura/issues/22) | [Criar tela de cadastro de ocorrência](https://github.com/orgs/ES2-UFPI/projects/108/views/6?pane=issue&itemId=192919126&issue=ES2-UFPI%7CRua-Segura%7C27) | #27 | Nicole Ellen | 8 |  |
+| #13 [Verificação de Localização Atual e Risco](https://github.com/ES2-UFPI/Rua-Segura/issues/13) | [Criar regra de cálculo de risco](https://github.com/orgs/ES2-UFPI/projects/108/views/6?pane=issue&itemId=192925248&issue=ES2-UFPI%7CRua-Segura%7C35) | #35 | Iara Vasconcelos | 3 |  |
+| #13 [Verificação de Localização Atual e Risco](https://github.com/ES2-UFPI/Rua-Segura/issues/13) | [Centralizar mapa na localização atual](https://github.com/orgs/ES2-UFPI/projects/108/views/6?pane=issue&itemId=192923087&issue=ES2-UFPI%7CRua-Segura%7C33) | #33 | Giovanna | 8 |  |
+| #13 [Verificação de Localização Atual e Risco](https://github.com/ES2-UFPI/Rua-Segura/issues/13) | [Exibir pontos inseguros no mapa](https://github.com/orgs/ES2-UFPI/projects/108/views/6?pane=issue&itemId=192925358&issue=ES2-UFPI%7CRua-Segura%7C37) | #37 | Nicole Ellen | 8 |  |
+| #13 [Verificação de Localização Atual e Risco](https://github.com/ES2-UFPI/Rua-Segura/issues/13) | [Criar tela principal com mapa](https://github.com/orgs/ES2-UFPI/projects/108/views/6?pane=issue&itemId=192922455&issue=ES2-UFPI%7CRua-Segura%7C32) | #32 | Iara Vasconcelos | 8 |  |
+| #13 [Verificação de Localização Atual e Risco](https://github.com/ES2-UFPI/Rua-Segura/issues/13) | [Atualizar risco ao mudar localização](https://github.com/orgs/ES2-UFPI/projects/108/views/6?pane=issue&itemId=192925449&issue=ES2-UFPI%7CRua-Segura%7C40) | #40 | Camilly Larissa | 13 |  |
+| #44 [Cadastro de Contato de Emergência](https://github.com/ES2-UFPI/Rua-Segura/issues/44) | [Criar o botão de emergência no app](https://github.com/orgs/ES2-UFPI/projects/108/views/6?pane=issue&itemId=193170361&issue=ES2-UFPI%7CRua-Segura%7C48) | #48 | Iara Vasconcelos | 1 |  |
+| #16 [Notificação de Aproximação de Área Insegura](https://github.com/ES2-UFPI/Rua-Segura/issues/16) | [Emitir notificação local simples](https://github.com/orgs/ES2-UFPI/projects/108/views/6?pane=issue&itemId=192929205&issue=ES2-UFPI%7CRua-Segura%7C42) | #42 | Camilly Larissa | 3 |  |
