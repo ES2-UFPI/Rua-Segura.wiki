@@ -1,9 +1,10 @@
 # Detalhamento dos Módulos
 ## Diagrama de Classes
 
-<img width="1601" height="1531" alt="rua_segura_diagrama_classes drawio" src="https://github.com/user-attachments/assets/eb6e8341-efc1-4e5a-8015-5fc72d1fc1bd" />
-<img width="1601" height="1531" alt="rua_segura_diagrama_classes drawio" src="https://github.com/user-attachments/assets/eb6e8341-efc1-4e5a-8015-5fc72d1fc1bd" />
+<img alt="rua_segura_diagrama_classes drawio" src="https://github.com/user-attachments/assets/eb6e8341-efc1-4e5a-8015-5fc72d1fc1bd" />
+<img alt="rua_segura_diagrama_classes drawio" src="https://github.com/user-attachments/assets/eb6e8341-efc1-4e5a-8015-5fc72d1fc1bd" />
 ![Uploading rua_segura_diagrama_classes.drawio.png…]()
+
 # Detalhamento dos Módulos
 
 A arquitetura do Rua Segura foi reorganizada em três camadas principais: Camada de Interface, Camada Lógica e Camada de Infraestrutura. Essa divisão permite representar melhor o funcionamento real do sistema, evitando a ideia de que toda funcionalidade precisa atravessar rigidamente várias camadas sequenciais. Cada camada agrupa módulos com responsabilidades semelhantes e se comunica com as demais conforme a necessidade de cada funcionalidade.
