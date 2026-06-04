@@ -130,7 +130,6 @@ No novo modelo arquitetural, controllers, services e repositories podem ser ente
 
 Cada módulo pode ser organizado internamente da seguinte forma:
 
-```text
 Controller
 Service
 Repository
