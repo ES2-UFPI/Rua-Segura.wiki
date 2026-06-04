@@ -310,15 +310,11 @@ alertas enviados.
 
 Acessado por:
 
-UserRepository
-
-ReviewRepository
-
-SafePlaceRepository
-
-RiskRepository
-
-AlertRepository
+- UserRepository
+- ReviewRepository
+- SafePlaceRepository
+- RiskRepository
+- AlertRepository
 
 ### 3.2 Serviço de Mapas
 
@@ -345,17 +341,15 @@ O Firebase Cloud Messaging será utilizado para o envio de notificações push a
 
 Recursos fornecidos:
 
-envio de notificações push;
-alertas preventivos;
-comunicação em tempo quase real com o usuário.
+- envio de notificações push;
+- alertas preventivos;
+- comunicação em tempo quase real com o usuário.
 
 Acessado por:
 
-NotificationFacade
-
-AlertService
-
-NotificationService
+- NotificationFacade
+- AlertService
+- NotificationService
 
 ### 3.4 Serviços Nativos do Dispositivo
 
@@ -380,23 +374,23 @@ Os mecanismos de logs e monitoramento serão utilizados para registrar eventos i
 
 Recursos fornecidos:
 
-registro de erros;
-acompanhamento de falhas;
-monitoramento de requisições;
-suporte à manutenção.
+- registro de erros;
+- acompanhamento de falhas;
+- monitoramento de requisições;
+- suporte à manutenção.
 
 ## 4. Padrões de Projeto Utilizados
 
 O Rua Segura utilizará padrões de projeto para reduzir acoplamento, organizar responsabilidades e facilitar a evolução da aplicação.
 
-Strategy
+- Strategy
 
 O padrão Strategy será aplicado no módulo de Risco Urbano. Ele permitirá alternar entre diferentes algoritmos de cálculo de risco, como cálculo baseado em regras, cálculo por horário e futura abordagem preditiva.
 
-Repository
+- Repository
 
 O padrão Repository será aplicado nos módulos que acessam dados persistentes, como usuários, avaliações, estabelecimentos seguros, zonas de risco e alertas. Ele separa a lógica da aplicação dos detalhes técnicos de acesso ao banco de dados.
 
-Facade
+- Facade
 
 O padrão Facade será aplicado nas integrações com serviços externos, como Firebase Cloud Messaging e APIs de mapas. Ele simplifica a comunicação com essas ferramentas e reduz o acoplamento entre os módulos internos e os provedores externos.
