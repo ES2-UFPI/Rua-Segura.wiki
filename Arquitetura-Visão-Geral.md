@@ -1,7 +1,6 @@
 # Visão Geral
 
-<img src="
-<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/dbf1782c-ad80-4e07-b385-50ac4e6c851c"/>" alt="Visão Geral da Arquitetura do Rua Segura" width="900"/>
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/dbf1782c-ad80-4e07-b385-50ac4e6c851c"/>" alt="Visão Geral da Arquitetura do Rua Segura"/>
 
 A solução proposta para o sistema **Rua Segura** utiliza o padrão arquitetural em camadas, organizado em três camadas principais: **Camada de Interface**, **Camada Lógica** e **Camada de Infraestrutura**. Essa organização foi adotada para separar a interação do usuário, as funcionalidades centrais do sistema e os recursos técnicos utilizados pela aplicação, sem impor que todas as funcionalidades precisem seguir obrigatoriamente um fluxo rígido por todas as camadas.
 
