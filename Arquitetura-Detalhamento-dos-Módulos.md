@@ -2,7 +2,6 @@
 ## Diagrama de Classes
 
 <img alt="rua_segura_diagrama_classes drawio" src="https://github.com/user-attachments/assets/eb6e8341-efc1-4e5a-8015-5fc72d1fc1bd" />
-![Uploading rua_segura_diagrama_classes.drawio.png…]()
 
 # Detalhamento dos Módulos
 
