@@ -142,22 +142,20 @@ Esse módulo gerencia o ciclo de vida do usuário no sistema, incluindo cadastro
 
 Funcionalidades relacionadas:
 
-cadastro e login;
-gerenciamento de perfil;
-cadastro e atualização de contatos de emergência.
+- cadastro e login;
+- gerenciamento de perfil;
+- cadastro e atualização de contatos de emergência.
 
 Componentes previstos:
-
-AuthController
-UserController
-EmergencyContactController
-AuthService
-UserService
-EmergencyContactService
-UserRepository
-EmergencyContactRepository
-User
-EmergencyContact
+- `AuthController`
+- `UserController`
+- `EmergencyContactController`
+- `AuthService`
+- `UserService`
+- `UserRepository`
+- `EmergencyContactRepository`
+- `User`
+- `EmergencyContact`
 
 Padrão aplicado:
 
@@ -169,18 +167,18 @@ Esse módulo é responsável por processar avaliações de segurança feitas pel
 
 Funcionalidades relacionadas:
 
-cadastro de avaliação sobre a segurança de uma localização;
-registro de tipo de risco;
-armazenamento de descrição, horário e coordenadas;
-alimentação do cálculo de risco urbano.
+- cadastro de avaliação sobre a segurança de uma localização;
+- registro de tipo de risco;
+- armazenamento de descrição, horário e coordenadas;
+- alimentação do cálculo de risco urbano.
 
 Componentes previstos:
 
-ReviewController
-ReviewService
-ReviewRepository
-LocationReview
-ReviewSchema
+- `ReviewController`
+- `ReviewService`
+- `ReviewRepository`
+- `LocationReview`
+- `ReviewSchema`
 
 Padrão aplicado:
 
@@ -192,22 +190,23 @@ Esse módulo é um dos principais do sistema. Ele calcula o nível de risco de u
 
 Funcionalidades relacionadas:
 
-verificação de localização atual e risco;
-previsão de risco por horário;
-geração de dados para mapa de calor;
-apoio ao módulo de rotas seguras;
-apoio ao módulo de alertas.
+- verificação de localização atual e risco;
+- previsão de risco por horário;
+- geração de dados para mapa de calor;
+- apoio ao módulo de rotas seguras;
+- apoio ao módulo de alertas.
 
 Componentes previstos:
 
-RiskController
-RiskService
-RiskRepository
-RiskZone
-RiskScore
-RiskCalculationStrategy
-HeuristicRiskStrategy
-TimeBasedRiskStrategy
+- `RiskController`
+- `RiskService`
+- `RiskRepository`
+- `RiskZone`
+- `RiskScore`
+- `RiskCalculationStrategy`
+- `HeuristicRiskStrategy`
+- `TimeBasedRiskStrategy`
+
 
 Padrões aplicados:
 
@@ -221,18 +220,18 @@ Esse módulo é responsável por gerar ou avaliar rotas considerando não apenas
 
 Funcionalidades relacionadas:
 
-visualização de rotas seguras;
-avaliação de risco de trajetos;
-consulta a serviços de mapas;
-retorno de rota recomendada para o usuário.
+- visualização de rotas seguras;
+- avaliação de risco de trajetos;
+- consulta a serviços de mapas;
+- retorno de rota recomendada para o usuário.
 
 Componentes previstos:
+- `RouteController`
+- `RouteService`
+- `RouteRiskEvaluator`
+- `SafeRoute`
+- `MapProviderFacade`
 
-RouteController
-RouteService
-RouteRiskEvaluator
-SafeRoute
-MapProviderFacade
 
 Padrão aplicado:
 
@@ -244,21 +243,21 @@ Esse módulo gerencia o cadastro, consulta e avaliação de estabelecimentos con
 
 Funcionalidades relacionadas:
 
-cadastro de estabelecimento seguro;
-busca por locais seguros próximos;
-avaliação de experiência em estabelecimentos;
-consulta de dados de local seguro.
+- cadastro de estabelecimento seguro;
+- busca por locais seguros próximos;
+- avaliação de experiência em estabelecimentos;
+- consulta de dados de local seguro.
 
 Componentes previstos:
 
-SafePlaceController
-PlaceReviewController
-SafePlaceService
-PlaceReviewService
-SafePlaceRepository
-PlaceReviewRepository
-SafePlace
-PlaceReview
+- `SafePlaceController`
+- `PlaceReviewController`
+- `SafePlaceService`
+- `PlaceReviewService`
+- `SafePlaceRepository`
+- `PlaceReviewRepository`
+- `SafePlace`
+- `PlaceReview`
 
 Padrão aplicado:
 
@@ -270,20 +269,20 @@ Esse módulo gerencia a geração e envio de alertas preventivos aos usuários. 
 
 Funcionalidades relacionadas:
 
-notificação de aproximação de área insegura;
-geração de alertas preventivos;
-envio de notificações push;
-registro de histórico de alertas.
+- notificação de aproximação de área insegura;
+- geração de alertas preventivos;
+- envio de notificações push;
+- registro de histórico de alertas.
 
 Componentes previstos:
 
-AlertController
-NotificationController
-AlertService
-NotificationService
-AlertRepository
-NotificationFacade
-Alert
+- `NotificationController`
+- `AlertService`
+- `NotificationService`
+- `AlertRepository`
+- `NotificationFacade`
+- `Alert`
+
 
 Padrão aplicado:
 
@@ -312,9 +311,13 @@ alertas enviados.
 Acessado por:
 
 UserRepository
+
 ReviewRepository
+
 SafePlaceRepository
+
 RiskRepository
+
 AlertRepository
 
 ### 3.2 Serviço de Mapas
@@ -323,16 +326,17 @@ O serviço de mapas será utilizado para exibição geográfica, cálculo de rot
 
 Recursos fornecidos:
 
-mapa base;
-marcadores;
-rotas;
-mapas de calor;
-suporte à visualização de áreas de risco;
-apoio ao cálculo de trajetos.
+- mapa base;
+- marcadores;
+- rotas;
+- mapas de calor;
+- suporte à visualização de áreas de risco;
+- apoio ao cálculo de trajetos.
 
 Acessado por:
 
 Camada de Interface, para renderização visual;
+
 MapProviderFacade, para comunicação com APIs de mapas.
 
 ### 3.3 Serviço de Notificações
@@ -348,7 +352,9 @@ comunicação em tempo quase real com o usuário.
 Acessado por:
 
 NotificationFacade
+
 AlertService
+
 NotificationService
 
 ### 3.4 Serviços Nativos do Dispositivo
@@ -357,15 +363,17 @@ Os serviços nativos do dispositivo serão utilizados para obter localização, 
 
 Recursos fornecidos:
 
-GPS;
-permissão de localização;
-notificações locais;
-localização em tempo real.
+- GPS;
+- permissão de localização;
+- notificações locais;
+- localização em tempo real.
 
 Acessado por:
 
 Camada de Interface;
+
 módulos de mapa, risco e alertas.
+
 ### 3.5 Logs e Monitoramento
 
 Os mecanismos de logs e monitoramento serão utilizados para registrar eventos importantes, falhas, erros de requisição e comportamento geral do sistema. Esses recursos auxiliam na manutenção, depuração e evolução da aplicação.
@@ -376,6 +384,7 @@ registro de erros;
 acompanhamento de falhas;
 monitoramento de requisições;
 suporte à manutenção.
+
 ## 4. Padrões de Projeto Utilizados
 
 O Rua Segura utilizará padrões de projeto para reduzir acoplamento, organizar responsabilidades e facilitar a evolução da aplicação.
