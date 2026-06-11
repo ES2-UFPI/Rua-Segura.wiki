@@ -46,6 +46,15 @@
 | #44 [Cadastro de Contato de Emergência](https://github.com/ES2-UFPI/Rua-Segura/issues/44) | [Criar o botão de emergência no app](https://github.com/orgs/ES2-UFPI/projects/108/views/6?pane=issue&itemId=193170361&issue=ES2-UFPI%7CRua-Segura%7C48) | #48 | Iara Vasconcelos | 1 |
 | #16 [Notificação de Aproximação de Área Insegura](https://github.com/ES2-UFPI/Rua-Segura/issues/16) | [Emitir notificação local simples](https://github.com/orgs/ES2-UFPI/projects/108/views/6?pane=issue&itemId=192929205&issue=ES2-UFPI%7CRua-Segura%7C42) | #42 | Camilly Larissa | 3 |
 
+### Histórias planejadas para a Sprint
+
+| História de Usuário | Atividades planejadas na Sprint | Issue(s) | Pontos | Responsável(is) | Finalizada? |
+|---|---|---|---:|---|:---:|
+| Cadastro de Ocorrência de Localização #22 | Definir categorias de ocorrência; validar dados da ocorrência; integrar tela com API; implementar seleção automática da localização; criar tela de cadastro de ocorrência. | #56, #26, #30, #28, #27 | 19 | Nicole Ellen, Giovanna, Camilly Larissa | ✅ |
+| Verificação de Localização Atual e Risco #13 | Criar regra de cálculo de risco; centralizar mapa na localização atual; exibir pontos inseguros no mapa; criar tela principal com mapa; atualizar risco ao mudar localização. | #35, #33, #37, #32, #40 | 40 | Iara Vasconcelos, Giovanna, Nicole Ellen, Camilly Larissa | ❌ |
+| Cadastro de contato de emergência #44 | Criar o botão de emergência no app. | #48 | 1 | Iara Vasconcelos | ❌ |
+| Notificação de Aproximação de Área Insegura #16 | Emitir notificação local simples ao usuário quando estiver próximo de uma região insegura. | #42 | 3 | Camilly Larissa | ❌ |
+
 ## Avaliação de Desempenho
 | Membro | Desempenho | Avaliação |
 |---|---|---:|
