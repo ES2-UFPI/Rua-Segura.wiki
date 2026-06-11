@@ -45,3 +45,11 @@
 | #13 [Verificação de Localização Atual e Risco](https://github.com/ES2-UFPI/Rua-Segura/issues/13) | [Atualizar risco ao mudar localização](https://github.com/orgs/ES2-UFPI/projects/108/views/6?pane=issue&itemId=192925449&issue=ES2-UFPI%7CRua-Segura%7C40) | #40 | Camilly Larissa | 13 |
 | #44 [Cadastro de Contato de Emergência](https://github.com/ES2-UFPI/Rua-Segura/issues/44) | [Criar o botão de emergência no app](https://github.com/orgs/ES2-UFPI/projects/108/views/6?pane=issue&itemId=193170361&issue=ES2-UFPI%7CRua-Segura%7C48) | #48 | Iara Vasconcelos | 1 |
 | #16 [Notificação de Aproximação de Área Insegura](https://github.com/ES2-UFPI/Rua-Segura/issues/16) | [Emitir notificação local simples](https://github.com/orgs/ES2-UFPI/projects/108/views/6?pane=issue&itemId=192929205&issue=ES2-UFPI%7CRua-Segura%7C42) | #42 | Camilly Larissa | 3 |
+
+## Avaliação de Desempenho
+| Membro | Desempenho | Avaliação |
+|---|---|---:|
+| Camilly Larissa Costa Silva | Realizou todas as atividades com êxito  | 1.0 |
+| Giovanna Maria Rodrigues Moita | Realizou todas as atividades, mesmo diante de problemas de saúde | 1.0 |
+| Iara Vasconcelos Barbosa  | Realizou todas as atividades com êxito |  1.0  |
+| Nicole Ellen Magalhães Silvestre | Realizou todas as atividades com êxito | 1.0  |
