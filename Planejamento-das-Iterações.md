@@ -15,7 +15,7 @@
 | Descrição | Valor |
 |---|---|
 | Data de início | 28/05/2026 |
-| Data de término |  |
+| Data de término | 11/06/2026 |
 | Duração (prevista) | 14 dias |
 | Líder da Sprint | Nicole |
 | Total de pontos planejados | 63 |
