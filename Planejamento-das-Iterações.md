@@ -32,7 +32,7 @@
 ## Sprint Backlog
 
 | Feature relacionada | Atividade | Issue | Responsável | Esforço |
-|---|---|---|---|---:|---|
+|---|---|---|---|---:|
 | #22 [Cadastro de Ocorrência de Localização](https://github.com/ES2-UFPI/Rua-Segura/issues/22) | [Definir categorias de ocorrência](https://github.com/orgs/ES2-UFPI/projects/108/views/6?pane=issue&itemId=194302714&issue=ES2-UFPI%7CRua-Segura%7C56) | #56 | Nicole Ellen | 1 |
 | #22 [Cadastro de Ocorrência de Localização](https://github.com/ES2-UFPI/Rua-Segura/issues/22) | [Validar dados da ocorrência](https://github.com/orgs/ES2-UFPI/projects/108/views/6?pane=issue&itemId=192919081&issue=ES2-UFPI%7CRua-Segura%7C26) | #26 | Giovanna | 2 |
 | #22 [Cadastro de Ocorrência de Localização](https://github.com/ES2-UFPI/Rua-Segura/issues/22) | [Integrar tela com API](https://github.com/orgs/ES2-UFPI/projects/108/views/6?pane=issue&itemId=192919528&issue=ES2-UFPI%7CRua-Segura%7C30) | #30 | Giovanna | 3 |
