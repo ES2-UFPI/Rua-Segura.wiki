@@ -29,7 +29,7 @@
 | Desenvolvedor/Revisor | Camilly |
 | Desenvolvedor | Giovanna |
 
-## Sprint Backlog
+## Sprint Backlog Planejada
 
 | Feature relacionada | Atividade | Issue | Responsável | Esforço |
 |---|---|---|---|---:|
