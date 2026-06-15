@@ -72,6 +72,10 @@
 - Pouca padronização dos commits
 - Má divisão das branchs para relacionar com as issues;
 
+### Ações de Melhoria
+- Adotar o padrão Conventional Commits (ex: feat:, fix:) e tornar obrigatório colocar o número da issue em cada commit para manter o histórico organizado. 
+- Realizar um planejamento mais detalhado para focar em histórias de usuários com fluxos menores e bem delimitados, impedindo que as tarefas fiquem grandes ou confusas.
+
 ## Avaliação de Desempenho
 | Membro | Desempenho | Avaliação |
 |---|---|---:|
