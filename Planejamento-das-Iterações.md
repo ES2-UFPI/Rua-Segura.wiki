@@ -1,7 +1,7 @@
 ## Atalhos
 
 * [Sprint I](https://github.com/ES2-UFPI/Rua-Segura/wiki/Planejamento-das-Itera%C3%A7%C3%B5es#sprint---1a-itera%C3%A7%C3%A3o)
-* Sprint II
+* [Sprint II](https://github.com/ES2-UFPI/Rua-Segura/wiki/Planejamento-das-Itera%C3%A7%C3%B5es#sprint---2a-itera%C3%A7%C3%A3o)
 
 ## Histórico de revisões deste documento
 
@@ -10,6 +10,7 @@
 | 27/05/2026 | 1.0 | Criação do planejamento da Sprint I | Nicole Ellen / Iara|
 | 11/06/2025 | 1.0 | Criação da Sprint Review I | Nicole Ellen |
 | 11/06/2025 | 1.0 | Fechamento da Sprint I | Nicole Ellen |
+| 24/06/2025 | 1.0 | Criação do planejamento da Sprint II | Camilly Larissa / Nicole Ellen|
 
 # Sprint - 1a Iteração
 ## Informações da Sprint
@@ -83,3 +84,36 @@
 | Giovanna Maria Rodrigues Moita | Realizou todas as atividades, mesmo diante de problemas de saúde | 1.0 |
 | Iara Vasconcelos Barbosa  | Realizou todas as atividades com êxito |  1.0  |
 | Nicole Ellen Magalhães Silvestre | Realizou todas as atividades com êxito | 1.0  |
+
+# Sprint - 2a Iteração
+
+## Informações da Sprint
+
+| Descrição | Valor |
+|---|---|
+| Data de início | 25/06/2026 |
+| Data de término | 09/07/2026 |
+| Duração (prevista) | 14 dias |
+| Líder da Sprint | Camilly Larissa |
+| Total de pontos planejados | 108 |
+
+## Papéis 
+| Papel | Nome |
+|---|---|
+| Product Owner | Giovanna |
+| Scrum Master / Líder da Sprint | Camilly Larissa |
+| Desenvolvedor/Revisor | Camilly Larissa |
+| Desenvolvedor/Revisor | Iara Vasconcelos |
+| Desenvolvedor/Revisor | Nicole Ellen |
+| Desenvolvedor | Giovanna |
+
+### Planejamento da Sprint II
+
+| História de Usuário | Atividades planejadas na Sprint | Issue(s) | Pontos | Responsável(is) | Finalizada? |
+|---|---|---|---:|---|:---:|
+| Visualização de Rotas Seguras [#1](https://github.com/ES2-UFPI/Rua-Segura/issues/1) | Criar tela de busca de rota; criar tela de exibição da rota no mapa; criar endpoint de cálculo de rota segura; integrar backend com serviços de rotas; implementar preenchimento manual de origem e destino; exibir informações básicas da rota; exibir mensagens de erro no fluxo de busca de rota; exibir rota no mapa com origem, destino e linha do trajeto; permitir uso da localização atual como origem; consultar ocorrências próximas ao trajeto; calcular risco da rota com base nas ocorrências próximas; retornar rota, distância, duração e risco; integrar frontend com backend no fluxo de rotas. | [#45](https://github.com/ES2-UFPI/Rua-Segura/issues/45), [#46](https://github.com/ES2-UFPI/Rua-Segura/issues/46), [#47](https://github.com/ES2-UFPI/Rua-Segura/issues/47), [#51](https://github.com/ES2-UFPI/Rua-Segura/issues/51), [#52](https://github.com/ES2-UFPI/Rua-Segura/issues/52), [#53](https://github.com/ES2-UFPI/Rua-Segura/issues/53), [#55](https://github.com/ES2-UFPI/Rua-Segura/issues/55), [#86](https://github.com/ES2-UFPI/Rua-Segura/issues/86), [#87](https://github.com/ES2-UFPI/Rua-Segura/issues/87), [#88](https://github.com/ES2-UFPI/Rua-Segura/issues/88), [#89](https://github.com/ES2-UFPI/Rua-Segura/issues/89), [#90](https://github.com/ES2-UFPI/Rua-Segura/issues/90), [#91](https://github.com/ES2-UFPI/Rua-Segura/issues/91) | 49 | Camilly Larissa, Nicole Ellen, Iara Vasconcelos, Giovanna | ❌ |
+| Compartilhamento de Trajeto Seguro [#2](https://github.com/ES2-UFPI/Rua-Segura/issues/2) | Criar compartilhamento temporário em memória; criar endpoints mockados de compartilhamento; criar fluxo de iniciar, copiar e encerrar compartilhamento; criar tela de acompanhamento do trajeto compartilhado; integrar e testar fluxo com dados mockados. | [#92](https://github.com/ES2-UFPI/Rua-Segura/issues/92), [#93](https://github.com/ES2-UFPI/Rua-Segura/issues/93), [#94](https://github.com/ES2-UFPI/Rua-Segura/issues/94), [#95](https://github.com/ES2-UFPI/Rua-Segura/issues/95), [#96](https://github.com/ES2-UFPI/Rua-Segura/issues/96) | 25 | Camilly Larissa, Iara Vasconcelos, Giovanna | ❌ |
+| Interação em Ocorrências de Terceiros [#11](https://github.com/ES2-UFPI/Rua-Segura/issues/11) | Criar estrutura mockada de interações em ocorrências; criar endpoints mockados para comentários e validações; implementar ações de comentar, confirmar e contestar ocorrência; integrar e testar interação em ocorrências com dados mockados. | [#97](https://github.com/ES2-UFPI/Rua-Segura/issues/97), [#98](https://github.com/ES2-UFPI/Rua-Segura/issues/98), [#99](https://github.com/ES2-UFPI/Rua-Segura/issues/99), [#100](https://github.com/ES2-UFPI/Rua-Segura/issues/100) | 16 | Nicole Ellen, Giovanna | ❌ |
+| Visualizar Nível de Risco por Indicação Visual no Mapa [#85](https://github.com/ES2-UFPI/Rua-Segura/issues/85) | Criar legenda de risco; alterar a cor do marcador de localização conforme o nível de risco da região. | [#39](https://github.com/ES2-UFPI/Rua-Segura/issues/39), [#38](https://github.com/ES2-UFPI/Rua-Segura/issues/38) | 5 | Giovanna, Camilly Larissa | ❌ |
+| Acionar Contato de Emergência com Confirmação [#84](https://github.com/ES2-UFPI/Rua-Segura/issues/84) | Implementar acionamento de contato; criar confirmação antes do acionamento para evitar disparos acidentais. | [#49](https://github.com/ES2-UFPI/Rua-Segura/issues/49), [#50](https://github.com/ES2-UFPI/Rua-Segura/issues/50) | 5 | Iara Vasconcelos | ❌ |
+| Receber Alerta de Risco com o Aplicativo em Segundo Plano [#83](https://github.com/ES2-UFPI/Rua-Segura/issues/83) | Criar notificação via Firebase para alertar o usuário sobre risco mesmo quando o aplicativo estiver em segundo plano. | [#43](https://github.com/ES2-UFPI/Rua-Segura/issues/43) | 8 | Camilly Larissa | ❌ |
