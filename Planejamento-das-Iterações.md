@@ -92,7 +92,7 @@
 | Descrição | Valor |
 |---|---|
 | Data de início | 25/06/2026 |
-| Data de término | 09/07/2026 |
+| Data de término | 07/07/2026 |
 | Duração (prevista) | 14 dias |
 | Líder da Sprint | Camilly Larissa |
 | Total de pontos planejados | 108 |
