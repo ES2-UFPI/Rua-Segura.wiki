@@ -117,3 +117,29 @@
 | Visualizar Nível de Risco por Indicação Visual no Mapa [#85](https://github.com/ES2-UFPI/Rua-Segura/issues/85) | Criar legenda de risco; alterar a cor do marcador de localização conforme o nível de risco da região. | [#39](https://github.com/ES2-UFPI/Rua-Segura/issues/39), [#38](https://github.com/ES2-UFPI/Rua-Segura/issues/38) | 5 | Giovanna, Camilly Larissa | ❌ |
 | Acionar Contato de Emergência com Confirmação [#84](https://github.com/ES2-UFPI/Rua-Segura/issues/84) | Implementar acionamento de contato; criar confirmação antes do acionamento para evitar disparos acidentais. | [#49](https://github.com/ES2-UFPI/Rua-Segura/issues/49), [#50](https://github.com/ES2-UFPI/Rua-Segura/issues/50) | 5 | Iara Vasconcelos | ❌ |
 | Receber Alerta de Risco com o Aplicativo em Segundo Plano [#83](https://github.com/ES2-UFPI/Rua-Segura/issues/83) | Criar notificação via Firebase para alertar o usuário sobre risco mesmo quando o aplicativo estiver em segundo plano. | [#43](https://github.com/ES2-UFPI/Rua-Segura/issues/43) | 8 | Camilly Larissa | ❌ |
+
+
+## Sprint Review 
+### Planejado
+-
+-
+
+### Implementado
+-
+-
+
+## Retrospectiva da Sprint
+### Problemas
+- 
+
+### Ações de Melhoria
+-
+
+
+## Avaliação de Desempenho
+| Membro | Desempenho | Avaliação |
+|---|---|---:|
+| Camilly Larissa Costa Silva | Realizou todas as atividades com êxito  | 1.0 |
+| Giovanna Maria Rodrigues Moita | Realizou todas as atividades, mesmo diante de problemas de saúde | 1.0 |
+| Iara Vasconcelos Barbosa  | Realizou todas as atividades com êxito |  1.0  |
+| Nicole Ellen Magalhães Silvestre | Realizou todas as atividades com êxito | 1.0  |
