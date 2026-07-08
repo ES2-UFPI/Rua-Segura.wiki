@@ -135,6 +135,7 @@
 ### Ações de Melhoria
 -
 
+### Incremento do Produto 
 
 ## Avaliação de Desempenho
 | Membro | Desempenho | Avaliação |
@@ -143,3 +144,10 @@
 | Giovanna Maria Rodrigues Moita | Realizou todas as atividades, mesmo diante de problemas de saúde | 1.0 |
 | Iara Vasconcelos Barbosa  | Realizou todas as atividades com êxito |  1.0  |
 | Nicole Ellen Magalhães Silvestre | Realizou todas as atividades com êxito | 1.0  |
+
+# Retrospectiva Geral
+## Prós e Contras do Processo Adotado
+
+## Aprendizagem
+
+##  Melhorias para disciplina
