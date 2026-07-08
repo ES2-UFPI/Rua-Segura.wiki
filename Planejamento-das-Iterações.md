@@ -150,10 +150,6 @@
 -
 -
 
-## Testes e IC
-
-## Padrões de Projeto Utilizados
-
 ## Retrospectiva da Sprint
 ### Problemas
 - Tivemos problemas de saúde com alguns integrantes, o que desbalanceou a carga de trabalho;
@@ -162,6 +158,10 @@
 ### Ações de Melhoria
 - Melhorar a gestão das issues de acordo com a disponibilidade de tempo;
 - Melhorar o domínio técnico da equipe.
+
+## Testes e IC
+
+## Padrões de Projeto Utilizados
 
 ## Incremento do Produto
 
