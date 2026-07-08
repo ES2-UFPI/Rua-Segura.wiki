@@ -8,9 +8,10 @@
 | Data | Versão | Descrição | Autor |
 |---|---|---|---|
 | 27/05/2026 | 1.0 | Criação do planejamento da Sprint I | Nicole Ellen / Iara|
-| 11/06/2025 | 1.0 | Criação da Sprint Review I | Nicole Ellen |
-| 11/06/2025 | 1.0 | Fechamento da Sprint I | Nicole Ellen |
-| 24/06/2025 | 1.0 | Criação do planejamento da Sprint II | Camilly Larissa / Nicole Ellen|
+| 11/06/2026 | 1.0 | Criação da Sprint Review I | Nicole Ellen |
+| 11/06/2026 | 1.0 | Fechamento da Sprint I | Nicole Ellen |
+| 24/06/2026 | 1.0 | Criação do planejamento da Sprint II | Camilly Larissa / Nicole Ellen|
+| 08/07/2026 | 1.0 | Fechamento da Sprint II | Nicole Ellen|
 
 # Sprint - 1a Iteração
 ## Informações da Sprint
@@ -148,6 +149,10 @@
 ### Implementado
 -
 -
+
+## Testes e IC
+
+## Padrões de Projeto Utilizados
 
 ## Retrospectiva da Sprint
 ### Problemas
