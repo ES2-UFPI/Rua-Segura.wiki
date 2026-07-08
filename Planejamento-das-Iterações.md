@@ -153,7 +153,6 @@
 ### Problemas
 - Tivemos problemas de saúde com alguns integrantes, o que desbalanceou a carga de trabalho;
 - Algumas branchs foram criadas de modo errôneo, logo tivemos que fazer ajustes;
-- 
 
 ### Ações de Melhoria
 - Melhorar a gestão das issues de acordo com a disponibilidade de tempo;
@@ -173,5 +172,8 @@
 ## Prós e Contras do Processo Adotado
 
 ## Aprendizagem
+- Aprendemos a dominar melhor o uso de ferramentas de versionamento de código;
+- Aprendemos a gerenciar melhor projetos, principalmente no planejamento;
+- Aumentamos a bagagem de conhecimento técnico durante a solução de issues;
 
 ##  Melhorias para disciplina
