@@ -121,8 +121,29 @@
 
 ## Sprint Review 
 ### Planejado
--
--
+- Implementação da visualização de rotas seguras para usuários registrados;
+
+- Criação do fluxo de busca de rota;
+
+- Exibição da rota no mapa, contendo origem, destino e linha do trajeto;
+
+- Integração do backend com serviços de rotas para cálculo de rota segura;
+
+- Consulta de ocorrências próximas ao trajeto do usuário;
+
+- Cálculo do risco da rota com base nas ocorrências próximas;
+
+- Criação da tela de navegação ativa da rota;
+
+- Implementação do compartilhamento de trajeto seguro;
+
+- Implementação de interações em ocorrências de terceiros;
+
+- Criação de ações para comentar, confirmar e contestar ocorrências;
+
+- Acionamento de contato de emergência cadastrado pelo usuário;
+
+- Funcionamento do incremento em dispositivos móveis.
 
 ### Implementado
 -
@@ -130,10 +151,13 @@
 
 ## Retrospectiva da Sprint
 ### Problemas
+- Tivemos problemas de saúde com alguns integrantes, o que desbalanceou a carga de trabalho;
+- Algumas branchs foram criadas de modo errôneo, logo tivemos que fazer ajustes;
 - 
 
 ### Ações de Melhoria
-- 
+- Melhorar a gestão das issues de acordo com a disponibilidade de tempo;
+- Melhorar o domínio técnico da equipe.
 
 ## Incremento do Produto
 
