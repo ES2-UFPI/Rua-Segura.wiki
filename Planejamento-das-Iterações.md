@@ -197,6 +197,21 @@ Já o padrão Facade aparece nas integrações com serviços externos, como Fire
 
 ## Incremento do Produto
 
+Ao final das duas primeiras sprints, o produto passou a contar com:
+
+- **Cadastro de ocorrências** com categorias, validação de dados e integração inicial com API;
+- **Mapa principal** exibindo pontos inseguros, centralização na localização atual e cálculo de risco dinâmico;
+- **Botão de emergência** para acionamento rápido de contato;
+- **Notificação local** de aproximação de áreas inseguras;
+- **Visualização de rotas seguras** com origem/destino, cálculo de risco e integração com backend;
+- **Compartilhamento temporário de trajeto seguro** com fluxo de iniciar, acompanhar e encerrar;
+- **Interações em ocorrências de terceiros** (comentar, confirmar, contestar);
+- **Indicação visual do nível de risco no mapa**;
+- **Acionamento de contato de emergência com confirmação**;
+- **Alertas de risco mesmo em segundo plano** via Firebase.
+
+Essas entregas representam um incremento funcional que já permite ao usuário **registrar ocorrências, visualizar riscos e rotas seguras, compartilhar trajetos e receber alertas de segurança**, consolidando a base do aplicativo Rua Segura.
+
 ## Avaliação de Desempenho
 | Membro | Desempenho | Avaliação |
 |---|---|---:|
