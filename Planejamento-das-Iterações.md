@@ -208,9 +208,21 @@ Já o padrão Facade aparece nas integrações com serviços externos, como Fire
 # Retrospectiva Geral
 ## Prós e Contras do Processo Adotado
 
+### Prós
+- Uso de testes automatizados e CI, garantindo maior qualidade e menos regressões;
+- Organização do fluxo de trabalho com branches e pull requests;
+- Boa colaboração entre os membros da equipe, com divisão clara de responsabilidades.
+
+### Contras
+- Dificuldade inicial em manter boas práticas de commits e mensagens padronizadas;
+- Alguns atrasos no planejamento das entregas;
+- Necessidade de maior atenção ao referenciamento e documentação.
+
 ## Aprendizagem
 - Aprendemos a dominar melhor o uso de ferramentas de versionamento de código;
 - Aprendemos a gerenciar melhor projetos, principalmente no planejamento;
 - Aumentamos a bagagem de conhecimento técnico durante a solução de issues;
 
-##  Melhorias para disciplina
+## Melhorias para disciplina
+- Focar mais nos ensinamentos de **referenciamento** e documentação clara;
+- Reforçar boas práticas de **commits e organização de branches**;
