@@ -121,6 +121,9 @@
 
 
 ## Sprint Review 
+
+<img width="748" height="465" alt="image" src="https://github.com/user-attachments/assets/bd3be87e-1985-492d-8a31-f8e08cfb2047" />
+
 ### Planejado
 - Implementação da visualização de rotas seguras para usuários registrados;
 
@@ -179,6 +182,8 @@ Nossa pipeline está configurada em `.github/workflows/ci.yml` e é disparada au
 | Camilly Larissa Costa Silva | [Complementa compartilhamento temporário em memória com TDD](https://github.com/ES2-UFPI/Rua-Segura/pull/119) 
 | Giovanna Maria Rodrigues Moita | [Integra e testa interação em ocorrências com dados mockados](https://github.com/ES2-UFPI/Rua-Segura/pull/120) 
 | Nicole Ellen Magalhães Silvestre | [Criação de endpoint de rota segura](https://github.com/ES2-UFPI/Rua-Segura/pull/104) 
+| Iara Vasconcelos Barbosa | [feat: Permitir uso da localização atual como origem](https://github.com/ES2-UFPI/Rua-Segura/pull/131) 
+
 
 ## Padrões de Projeto Utilizados
 
