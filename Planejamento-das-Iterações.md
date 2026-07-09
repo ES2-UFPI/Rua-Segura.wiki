@@ -161,7 +161,40 @@
 
 ## Testes e IC
 
+O fluxo de desenvolvimento do **Rua Segura** adota testes automatizados e Integração Contínua (CI) para reduzir regressões e validar todas as mudanças antes da entrega. Utilizamos a CI como uma etapa de verificação contínua e obrigatória para manter a estabilidade do sistema.
+
+Nossa pipeline está configurada em `.github/workflows/ci.yml` e é disparada automaticamente em todo *Pull Request* direcionado à branch `dev`, executando as seguintes validações:
+
+#### Backend
+* **Testes e Configuração:** O ambiente de testes está organizado no diretório `tests/` e utiliza o framework **pytest**, com parâmetros definidos no arquivo `pytest.ini`.
+* **Validação na CI:** A pipeline realiza inicialmente uma checagem de sintaxe do código Python e, em seguida, executa toda a suíte de testes para garantir que nenhuma regra de negócio foi quebrada.
+
+#### Frontend
+* **Checagem de Tipagem:** A pipeline garante a segurança estática do código validando a tipagem do TypeScript através do comando `tsc --noEmit`.
+* **Qualidade de Código:** O *lint* é rodado automaticamente para verificar inconsistências e manter o padrão visual e arquitetural adotado pela equipe.
+
+### Responsáveis e Pull Requests
+
+| Responsável | Pull Request |
+|-------------|--------------|
+| Camilly Larissa Costa Silva | [Complementa compartilhamento temporário em memória com TDD](https://github.com/ES2-UFPI/Rua-Segura/pull/119) 
+| Giovanna Maria Rodrigues Moita | [Integra e testa interação em ocorrências com dados mockados](https://github.com/ES2-UFPI/Rua-Segura/pull/120) 
+| Nicole Ellen Magalhães Silvestre | [Criação de endpoint de rota segura](https://github.com/ES2-UFPI/Rua-Segura/pull/104) 
+
 ## Padrões de Projeto Utilizados
+
+A aplicação adota os padrões de projeto Strategy, Repository e Facade para organizar melhor as responsabilidades e reduzir o acoplamento entre os módulos. 
+O padrão Strategy é usado no módulo de Risco Urbano, permitindo alternar entre diferentes algoritmos de cálculo de risco sem alterar o restante da aplicação. 
+
+[riskstrategy](vscode-file://vscode-app/c:/Users/camil/AppData/Local/Programs/Microsoft%20VS%20Code/4fe60c8b1c/resources/app/out/vs/code/electron-browser/workbench/workbench.html)
+
+O padrão Repository é aplicado nas camadas responsáveis pelo acesso a dados, isolando a lógica de negócio dos detalhes de persistência e facilitando futuras trocas de armazenamento. 
+
+[review_repository](vscode-file://vscode-app/c:/Users/camil/AppData/Local/Programs/Microsoft%20VS%20Code/4fe60c8b1c/resources/app/out/vs/code/electron-browser/workbench/workbench.html)
+
+Já o padrão Facade aparece nas integrações com serviços externos, como Firebase, centralizando essas chamadas em serviços que simplificam o uso e escondem a complexidade das APIs externas. Essa combinação torna o sistema mais modular, flexível e fácil de manter.
+
+[route_service.py](vscode-file://vscode-app/c:/Users/camil/AppData/Local/Programs/Microsoft%20VS%20Code/4fe60c8b1c/resources/app/out/vs/code/electron-browser/workbench/workbench.html)
 
 ## Incremento do Produto
 
