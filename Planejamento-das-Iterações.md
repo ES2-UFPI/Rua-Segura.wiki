@@ -187,14 +187,265 @@ Nossa pipeline está configurada em `.github/workflows/ci.yml` e é disparada au
 
 ## Padrões de Projeto Utilizados
 
-A aplicação adota os padrões de projeto Strategy, Repository e Facade para organizar melhor as responsabilidades e reduzir o acoplamento entre os módulos. 
-O padrão Strategy é usado no módulo de Risco Urbano, permitindo alternar entre diferentes algoritmos de cálculo de risco sem alterar o restante da aplicação. 
+## Padrões de Projeto Utilizados
 
-[riskstrategy](vscode-file://vscode-app/c:/Users/camil/AppData/Local/Programs/Microsoft%20VS%20Code/4fe60c8b1c/resources/app/out/vs/code/electron-browser/workbench/workbench.html)
+A aplicação **Rua Segura** adota alguns padrões de projeto para organizar melhor as responsabilidades do sistema, reduzir o acoplamento entre os módulos e facilitar futuras manutenções. Nesta versão, os principais padrões identificados são: **Strategy**, **Repository** e **Facade**.
 
-O padrão Repository é aplicado nas camadas responsáveis pelo acesso a dados, isolando a lógica de negócio dos detalhes de persistência e facilitando futuras trocas de armazenamento. 
+---
 
-[review_repository](vscode-file://vscode-app/c:/Users/camil/AppData/Local/Programs/Microsoft%20VS%20Code/4fe60c8b1c/resources/app/out/vs/code/electron-browser/workbench/workbench.html)
+## Strategy
+
+O padrão **Strategy** é utilizado principalmente no módulo de **Risco Urbano**. Ele permite separar a regra de cálculo de risco em uma estrutura própria, possibilitando que diferentes algoritmos sejam utilizados sem alterar o serviço principal da aplicação.
+
+No backend, a interface `RiskCalculationStrategy` define o contrato que toda estratégia de cálculo de risco deve seguir:
+
+```python
+class RiskCalculationStrategy(ABC):
+    """Interface base para as estratégias de cálculo de risco"""
+
+    @abstractmethod
+    def calculate(self, data: List[LocationReview]) -> Tuple[str, int]:
+        pass
+```
+
+A implementação concreta `HeuristicRiskStrategy` aplica uma regra heurística baseada em pesos, distância e tempo para calcular o nível de risco de uma região:
+
+```python
+class HeuristicRiskStrategy(RiskCalculationStrategy):
+    """Implementação da estratégia heurística baseada em pesos estáticos com decaimento espacial/temporal"""
+
+    def calculate(self, data: List[LocationReview]) -> Tuple[str, int]:
+        score = 0.0
+        radius_meters = 100.0
+
+        for review in data:
+            weight = 1
+
+            for cat_enum, w in SEVERITY_WEIGHTS.items():
+                if cat_enum.value == review.category:
+                    weight = w
+                    break
+
+            distance = getattr(review, "distance_from_route", 0.0)
+            distance_decay = 1.0 - (distance / radius_meters)
+            distance_decay = max(0.0, min(1.0, distance_decay))
+```
+
+O serviço de risco recebe a estratégia por parâmetro, sem depender diretamente de uma implementação específica:
+
+```python
+class RiskService:
+    def __init__(self, review_repository: ReviewRepository, strategy: RiskCalculationStrategy):
+        self.review_repository = review_repository
+        self.strategy = strategy
+```
+
+Durante o cálculo, o serviço apenas delega a responsabilidade para a estratégia configurada:
+
+```python
+level, score = self.strategy.calculate(nearby_reviews)
+```
+
+Dessa forma, caso a equipe queira substituir o algoritmo heurístico por outro no futuro, como uma estratégia baseada em horário ou aprendizado de máquina, não será necessário alterar a estrutura principal do `RiskService`.
+
+Também existe uma aplicação semelhante no frontend, com a estratégia visual de risco. O arquivo `RiskVisualStrategy.ts` centraliza as configurações visuais de cada nível de risco, como cor, ícone, texto do banner e descrição:
+
+```typescript
+export const RiskVisualStrategy: Record<RiskLevel, RiskVisualConfig> = {
+  AZUL: {
+    color: '#2B7A9B',
+    icon: 'shield-checkmark-outline',
+    bannerText: 'Zona de Baixo Risco',
+    description: 'Nenhuma ocorrência reportada próxima. Transite com atenção habitual.',
+    textColor: '#ffffff',
+  },
+};
+```
+
+No componente `RiskIndicator.tsx`, essa estratégia é usada para selecionar automaticamente a aparência correta conforme o nível de risco recebido:
+
+```typescript
+const safeLevel = (
+  level in RiskVisualStrategy ? level : 'AZUL'
+) as RiskLevel;
+
+const config = RiskVisualStrategy[safeLevel];
+```
+
+Assim, o padrão Strategy ajuda a separar comportamentos variáveis, tanto no cálculo do risco quanto na apresentação visual dos níveis de segurança.
+
+---
+
+## Repository
+
+O padrão **Repository** é utilizado para isolar o acesso aos dados da regra de negócio. Com isso, os serviços da aplicação não precisam saber se os dados estão armazenados em memória, em banco de dados ou em uma API externa.
+
+No módulo de avaliações de segurança, a interface `ReviewRepository` define os métodos necessários para persistir e consultar ocorrências:
+
+```python
+class ReviewRepository(ABC):
+    """
+    Interface abstrata para persistência de avaliações de segurança (LocationReview).
+    Aplica o padrão Repository para isolar o acesso a dados.
+    """
+
+    @abstractmethod
+    def save(self, review: LocationReview) -> LocationReview:
+        pass
+
+    @abstractmethod
+    def find_all(self) -> List[LocationReview]:
+        pass
+
+    @abstractmethod
+    def find_by_id(self, id: str) -> Optional[LocationReview]:
+        pass
+```
+
+A implementação `InMemoryReviewRepository` armazena os dados temporariamente em memória, sendo útil para testes, demonstrações e desenvolvimento inicial do sistema:
+
+```python
+class InMemoryReviewRepository(ReviewRepository):
+    """
+    Implementação em memória do repositório de avaliações.
+    Útil para testes e demonstrações rápidas sem persistência física em banco de dados.
+    """
+
+    def __init__(self):
+        self._reviews: List[LocationReview] = [
+            # dados mockados
+        ]
+
+    def save(self, review: LocationReview) -> LocationReview:
+        ...
+```
+
+O serviço de avaliações utiliza o repositório sem conhecer os detalhes de persistência:
+
+```python
+class ReviewService:
+    def __init__(self, repository: ReviewRepository):
+        self.repository = repository
+```
+
+```python
+return self.repository.save(review)
+```
+
+O mesmo padrão também aparece no módulo de compartilhamento de trajeto. A interface `SharingRepository` define as operações necessárias para salvar e consultar sessões de compartilhamento:
+
+```python
+class SharingRepository(ABC):
+    @abstractmethod
+    def save(self, session: SharingSession) -> SharingSession:
+        pass
+
+    @abstractmethod
+    def find_by_token(self, token: str) -> Optional[SharingSession]:
+        pass
+```
+
+A implementação em memória armazena as sessões usando o token como chave:
+
+```python
+class InMemorySharingRepository(SharingRepository):
+    def __init__(self):
+        self._sessions: Dict[str, SharingSession] = {}
+
+    def save(self, session: SharingSession) -> SharingSession:
+        self._sessions[session.token] = session
+        return session
+```
+
+O serviço de compartilhamento também depende apenas da interface do repositório:
+
+```python
+class SharingService:
+    def __init__(self, repository: SharingRepository):
+        self.repository = repository
+```
+
+```python
+return self.repository.save(session)
+```
+
+Com isso, a aplicação fica preparada para trocar o armazenamento em memória por um banco de dados futuramente, sem necessidade de reescrever a lógica principal dos serviços.
+
+---
+
+## Facade
+
+O padrão **Facade** é utilizado no frontend para simplificar o acesso a funcionalidades mais complexas, principalmente na integração com notificações, Firebase, permissões e vibração.
+
+A `NotificationFacade` centraliza essas responsabilidades e expõe métodos simples para as telas utilizarem:
+
+```typescript
+export const NotificationFacade = {
+  solicitarPermissao: async (): Promise<boolean> => {
+    ...
+  },
+
+  registrarTokenNoBackend: async (): Promise<void> => {
+    ...
+  },
+
+  configurarListenersFirebase: (
+    onAlertReceived: (alerta: AlertPayload) => void
+  ): (() => void) => {
+    ...
+  },
+
+  processarAlertaDeRisco: async (
+    novoAlerta: AlertPayload,
+    setAlertsState: React.Dispatch<React.SetStateAction<AlertPayload[]>>
+  ) => {
+    ...
+  },
+};
+```
+
+Internamente, a Facade lida com detalhes técnicos como comunicação com o Firebase, obtenção do token do dispositivo e envio desse token para o backend:
+
+```typescript
+const messaging = require('@react-native-firebase/messaging').default;
+
+const token = await messaging().getToken();
+
+const response = await fetch(`${API_URL}/api/notifications/register`, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    Accept: 'application/json',
+  },
+  body: JSON.stringify({ token }),
+});
+```
+
+Nas telas, o uso fica muito mais simples. Por exemplo, na tela inicial, basta chamar os métodos da Facade:
+
+```typescript
+void NotificationFacade.registrarTokenNoBackend();
+
+const unsubscribe = NotificationFacade.configurarListenersFirebase((alerta) => {
+  console.log('[HomeScreen] Alerta push recebido:', alerta);
+  void NotificationFacade.processarAlertaDeRisco(alerta, setAlerts);
+});
+```
+
+Dessa forma, a tela não precisa conhecer os detalhes de Firebase, permissões, vibração ou comunicação com o backend. Ela apenas chama métodos de alto nível oferecidos pela `NotificationFacade`.
+
+Esse padrão reduz o acoplamento, melhora a legibilidade do código e facilita futuras alterações na integração com serviços externos.
+
+---
+
+## Resumo
+
+O uso dos padrões **Strategy**, **Repository** e **Facade** contribui para deixar o projeto mais modular, flexível e fácil de manter.
+
+O **Strategy** permite trocar algoritmos de cálculo ou configurações visuais sem alterar os serviços principais. O **Repository** separa a regra de negócio dos detalhes de armazenamento, facilitando uma futura migração para banco de dados. Já o **Facade** simplifica o uso de integrações externas, escondendo detalhes técnicos e oferecendo uma interface mais limpa para as telas do frontend.
+
+Com essa organização, o Rua Segura consegue evoluir de forma mais segura, mantendo responsabilidades bem separadas entre backend, frontend, regras de negócio, persistência e integrações externas.
+
 
 Já o padrão Facade aparece nas integrações com serviços externos, como Firebase, centralizando essas chamadas em serviços que simplificam o uso e escondem a complexidade das APIs externas. Essa combinação torna o sistema mais modular, flexível e fácil de manter.
 
